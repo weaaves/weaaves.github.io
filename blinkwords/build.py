@@ -1,6 +1,6 @@
 # Builds blinkwords/{index,privacy,support}/index.html (8 languages on one page, language switch).
 # Run: python3 blinkwords/build.py
-import html, os
+import html, json, os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 EMAIL = "lumisupport52@gmail.com"
@@ -26,6 +26,8 @@ h1{font-size:28px;line-height:1.25;margin:28px 0 4px}h2{font-size:19px;margin:28
 ul{padding-left:22px}li{margin:4px 0}
 section[lang]{display:none}section[lang].on{display:block}
 footer{margin-top:40px;color:var(--muted);font-size:13px}
+h3{font-size:16px;margin:18px 0 2px}ol{padding-left:22px}
+.cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:12px}
 """
 
 JS = """
@@ -219,10 +221,169 @@ def support(code):
     body = f'<div class="card">{intro}</div>' + "".join(f"<h2>{html.escape(q)}</h2><p>{html.escape(a)}</p>" for q, a in faq)
     return title, body
 
+APPSTORE = "https://apps.apple.com/app/id6844718974"
+
+# Home page content: (cta, features title, features, how title, steps, plans title, free, premium, faq title, faq)
+HX = {
+"en": ("Download on the App Store", "What you get", [
+   "Lock Screen and Home Screen widgets with a new word, its transcription (IPA) and translation",
+   "Buttons right on the widget: “I know it” hides the word, “next” shows another",
+   "Guess mode: the word comes first, the translation a little later",
+   "Quick quizzes with spaced repetition for the words you saw on the widget",
+   "8 languages in any pair: English, Ukrainian, German, Spanish, French, Polish, Italian, Portuguese",
+   "2,500+ hand-checked words, levels A1–C1, 31 topics: travel, IT, business, career and job interviews, food, health and more",
+   "Daily review reminder, natural pronunciation, 15 widget styles or your own photo",
+   "Works offline. No account, no ads, no data collected"],
+  "How it works", ["Pick the language you speak and the one you learn.", "Add the Blink Words widget to your Lock Screen.", "Every time you look at your phone, you see a new word. Tap “I know it” for words you already know."],
+  "Free and Premium", "Free: levels A1 and A2 (about 1,000 words) in all languages, widgets and reviews.",
+  "Premium, a one-time purchase with no subscription: levels B1–C1, topics, guess mode, all widget styles and your own photo.",
+  "Questions", [
+   ("Which iPhones are supported?", "Any iPhone with iOS 17 or later."),
+   ("Is it a subscription?", "No. Premium is paid once and stays yours."),
+   ("Does it need the internet?", "No. All words are inside the app, so it works offline."),
+   ("Can I learn English from Ukrainian, or Spanish from German?", "Yes. Any of the 8 languages can be your own language or the one you learn.")]),
+"uk": ("Завантажити в App Store", "Що вміє застосунок", [
+   "Віджети для екрана блокування й домашнього екрана: нове слово, транскрипція (IPA) і переклад",
+   "Кнопки прямо на віджеті: «знаю» прибирає слово, «далі» показує наступне",
+   "Режим «вгадай»: спершу слово, переклад трохи пізніше",
+   "Короткі тести з інтервальним повторенням для слів, які ви бачили на віджеті",
+   "8 мов у будь-якій парі: англійська, українська, німецька, іспанська, французька, польська, італійська, португальська",
+   "Понад 2500 перевірених слів, рівні A1–C1, 31 тема: подорожі, IT, бізнес, кар'єра та співбесіди, їжа, здоров'я та інші",
+   "Щоденне нагадування, природна вимова, 15 стилів віджета або власне фото",
+   "Працює офлайн. Без акаунта, реклами і збору даних"],
+  "Як це працює", ["Оберіть мову, якою говорите, і мову, яку вчите.", "Додайте віджет Blink Words на екран блокування.", "Щоразу, коли дивитеся на телефон, бачите нове слово. Знайомі слова прибирайте кнопкою «знаю»."],
+  "Безкоштовно і Premium", "Безкоштовно: рівні A1 і A2 (близько 1000 слів) усіма мовами, віджети й повторення.",
+  "Premium — разова покупка без підписки: рівні B1–C1, теми, режим «вгадай», усі стилі віджета і власне фото.",
+  "Питання", [
+   ("Які iPhone підтримуються?", "Будь-який iPhone з iOS 17 або новішою."),
+   ("Це підписка?", "Ні. Premium оплачується один раз і лишається назавжди."),
+   ("Чи потрібен інтернет?", "Ні. Усі слова вже в застосунку, він працює офлайн."),
+   ("Можна вчити англійську з української чи іспанську з німецької?", "Так. Будь-яка з 8 мов може бути і вашою, і тією, яку ви вчите.")]),
+"de": ("Im App Store laden", "Das bietet die App", [
+   "Widgets für Sperr- und Home-Bildschirm mit neuem Wort, Lautschrift (IPA) und Übersetzung",
+   "Tasten direkt im Widget: „Kenne ich“ blendet das Wort aus, „weiter“ zeigt das nächste",
+   "Ratemodus: erst das Wort, die Übersetzung etwas später",
+   "Kurze Quizze mit verteilter Wiederholung für Wörter aus dem Widget",
+   "8 Sprachen in jeder Kombination: Englisch, Ukrainisch, Deutsch, Spanisch, Französisch, Polnisch, Italienisch, Portugiesisch",
+   "Über 2.500 geprüfte Wörter, Niveaus A1–C1, 31 Themen: Reisen, IT, Business, Karriere und Vorstellungsgespräch, Essen, Gesundheit und mehr",
+   "Tägliche Erinnerung, natürliche Aussprache, 15 Widget-Stile oder eigenes Foto",
+   "Funktioniert offline. Kein Konto, keine Werbung, keine Datenerhebung"],
+  "So funktioniert's", ["Wähle deine Sprache und die Sprache, die du lernst.", "Füge das Blink-Words-Widget zum Sperrbildschirm hinzu.", "Bei jedem Blick aufs Handy siehst du ein neues Wort. Bekannte Wörter blendest du mit „Kenne ich“ aus."],
+  "Gratis und Premium", "Gratis: Niveaus A1 und A2 (ca. 1.000 Wörter) in allen Sprachen, Widgets und Wiederholungen.",
+  "Premium, einmaliger Kauf ohne Abo: Niveaus B1–C1, Themen, Ratemodus, alle Widget-Stile und eigenes Foto.",
+  "Fragen", [
+   ("Welche iPhones werden unterstützt?", "Jedes iPhone mit iOS 17 oder neuer."),
+   ("Ist das ein Abo?", "Nein. Premium zahlst du einmal und behältst es."),
+   ("Brauche ich Internet?", "Nein. Alle Wörter sind in der App, sie funktioniert offline."),
+   ("Kann ich Spanisch aus dem Deutschen lernen?", "Ja. Jede der 8 Sprachen kann deine Sprache oder die Lernsprache sein.")]),
+"es": ("Descargar en el App Store", "Qué incluye", [
+   "Widgets de pantalla de bloqueo y de inicio con una palabra nueva, su transcripción (AFI) y traducción",
+   "Botones en el propio widget: «me la sé» la oculta y «siguiente» muestra otra",
+   "Modo adivinar: primero la palabra, la traducción un poco después",
+   "Pruebas rápidas con repetición espaciada para las palabras del widget",
+   "8 idiomas en cualquier combinación: inglés, ucraniano, alemán, español, francés, polaco, italiano, portugués",
+   "Más de 2500 palabras revisadas, niveles A1–C1, 31 temas: viajes, IT, negocios, carrera y entrevistas, comida, salud y más",
+   "Recordatorio diario, pronunciación natural, 15 estilos de widget o tu propia foto",
+   "Funciona sin conexión. Sin cuenta, sin anuncios, sin recopilar datos"],
+  "Cómo funciona", ["Elige tu idioma y el idioma que aprendes.", "Añade el widget de Blink Words a tu pantalla de bloqueo.", "Cada vez que miras el móvil, ves una palabra nueva. Oculta las que ya sabes con «me la sé»."],
+  "Gratis y Premium", "Gratis: niveles A1 y A2 (unas 1000 palabras) en todos los idiomas, widgets y repasos.",
+  "Premium, pago único sin suscripción: niveles B1–C1, temas, modo adivinar, todos los estilos y tu propia foto.",
+  "Preguntas", [
+   ("¿Qué iPhone es compatible?", "Cualquier iPhone con iOS 17 o posterior."),
+   ("¿Es una suscripción?", "No. Premium se paga una vez y es tuyo para siempre."),
+   ("¿Necesita internet?", "No. Todas las palabras están en la app y funciona sin conexión."),
+   ("¿Puedo aprender inglés desde el español?", "Sí. Cualquiera de los 8 idiomas puede ser el tuyo o el que aprendes.")]),
+"fr": ("Télécharger dans l'App Store", "Ce que propose l'app", [
+   "Widgets pour l'écran verrouillé et l'écran d'accueil avec un mot, sa transcription (API) et sa traduction",
+   "Boutons sur le widget : « je connais » masque le mot, « suivant » en affiche un autre",
+   "Mode devinette : d'abord le mot, la traduction un peu plus tard",
+   "Quiz rapides avec répétition espacée pour les mots vus sur le widget",
+   "8 langues dans toutes les combinaisons : anglais, ukrainien, allemand, espagnol, français, polonais, italien, portugais",
+   "Plus de 2 500 mots vérifiés, niveaux A1–C1, 31 thèmes : voyage, informatique, affaires, carrière et entretiens, cuisine, santé…",
+   "Rappel quotidien, prononciation naturelle, 15 styles de widget ou ta propre photo",
+   "Fonctionne hors ligne. Sans compte, sans pub, sans collecte de données"],
+  "Comment ça marche", ["Choisis ta langue et celle que tu apprends.", "Ajoute le widget Blink Words à ton écran verrouillé.", "À chaque coup d'œil, un nouveau mot. Masque ceux que tu connais avec « je connais »."],
+  "Gratuit et Premium", "Gratuit : niveaux A1 et A2 (environ 1 000 mots) dans toutes les langues, widgets et révisions.",
+  "Premium, achat unique sans abonnement : niveaux B1–C1, thèmes, mode devinette, tous les styles et ta propre photo.",
+  "Questions", [
+   ("Quels iPhone sont compatibles ?", "Tout iPhone sous iOS 17 ou plus récent."),
+   ("Est-ce un abonnement ?", "Non. Premium se paie une seule fois."),
+   ("Faut-il internet ?", "Non. Tous les mots sont dans l'app, elle fonctionne hors ligne."),
+   ("Puis-je apprendre l'anglais depuis le français ?", "Oui. Chacune des 8 langues peut être la tienne ou celle que tu apprends.")]),
+"pl": ("Pobierz z App Store", "Co oferuje aplikacja", [
+   "Widżety na ekran blokady i ekran główny z nowym słowem, transkrypcją (IPA) i tłumaczeniem",
+   "Przyciski na widżecie: „znam” ukrywa słowo, „dalej” pokazuje kolejne",
+   "Tryb zgadywania: najpierw słowo, tłumaczenie trochę później",
+   "Szybkie quizy z powtórkami w odstępach dla słów z widżetu",
+   "8 języków w dowolnej parze: angielski, ukraiński, niemiecki, hiszpański, francuski, polski, włoski, portugalski",
+   "Ponad 2500 sprawdzonych słów, poziomy A1–C1, 31 tematów: podróże, IT, biznes, kariera i rozmowy o pracę, jedzenie, zdrowie i inne",
+   "Codzienne przypomnienie, naturalna wymowa, 15 stylów widżetu lub własne zdjęcie",
+   "Działa offline. Bez konta, bez reklam, bez zbierania danych"],
+  "Jak to działa", ["Wybierz swój język i język, którego się uczysz.", "Dodaj widżet Blink Words do ekranu blokady.", "Za każdym spojrzeniem na telefon widzisz nowe słowo. Znane słowa ukryj przyciskiem „znam”."],
+  "Za darmo i Premium", "Za darmo: poziomy A1 i A2 (ok. 1000 słów) we wszystkich językach, widżety i powtórki.",
+  "Premium, jednorazowy zakup bez subskrypcji: poziomy B1–C1, tematy, tryb zgadywania, wszystkie style i własne zdjęcie.",
+  "Pytania", [
+   ("Jakie iPhone'y są obsługiwane?", "Każdy iPhone z iOS 17 lub nowszym."),
+   ("Czy to subskrypcja?", "Nie. Premium płacisz raz i zostaje na zawsze."),
+   ("Czy potrzebny jest internet?", "Nie. Wszystkie słowa są w aplikacji, działa offline."),
+   ("Czy mogę uczyć się angielskiego z polskiego?", "Tak. Każdy z 8 języków może być Twoim językiem lub tym, którego się uczysz.")]),
+"it": ("Scarica sull'App Store", "Cosa offre l'app", [
+   "Widget per schermata di blocco e Home con una parola, trascrizione (IPA) e traduzione",
+   "Pulsanti sul widget: «la so» nasconde la parola, «avanti» ne mostra un'altra",
+   "Modalità indovina: prima la parola, la traduzione poco dopo",
+   "Quiz veloci con ripetizione dilazionata per le parole viste sul widget",
+   "8 lingue in qualsiasi coppia: inglese, ucraino, tedesco, spagnolo, francese, polacco, italiano, portoghese",
+   "Oltre 2500 parole verificate, livelli A1–C1, 31 argomenti: viaggi, IT, affari, carriera e colloqui, cibo, salute e altro",
+   "Promemoria giornaliero, pronuncia naturale, 15 stili del widget o la tua foto",
+   "Funziona offline. Nessun account, nessuna pubblicità, nessun dato raccolto"],
+  "Come funziona", ["Scegli la tua lingua e quella che impari.", "Aggiungi il widget Blink Words alla schermata di blocco.", "Ogni volta che guardi il telefono vedi una parola nuova. Nascondi quelle che sai con «la so»."],
+  "Gratis e Premium", "Gratis: livelli A1 e A2 (circa 1000 parole) in tutte le lingue, widget e ripassi.",
+  "Premium, acquisto una tantum senza abbonamento: livelli B1–C1, argomenti, modalità indovina, tutti gli stili e la tua foto.",
+  "Domande", [
+   ("Quali iPhone sono supportati?", "Qualsiasi iPhone con iOS 17 o successivo."),
+   ("È un abbonamento?", "No. Premium si paga una volta sola."),
+   ("Serve internet?", "No. Tutte le parole sono nell'app, funziona offline."),
+   ("Posso imparare l'inglese partendo dall'italiano?", "Sì. Ognuna delle 8 lingue può essere la tua o quella che impari.")]),
+"pt": ("Baixar na App Store", "O que o app oferece", [
+   "Widgets para a tela de bloqueio e de início com uma palavra nova, transcrição (IPA) e tradução",
+   "Botões no próprio widget: “já sei” esconde a palavra, “próxima” mostra outra",
+   "Modo adivinhar: primeiro a palavra, a tradução um pouco depois",
+   "Quizzes rápidos com repetição espaçada para as palavras do widget",
+   "8 idiomas em qualquer par: inglês, ucraniano, alemão, espanhol, francês, polonês, italiano, português",
+   "Mais de 2.500 palavras revisadas, níveis A1–C1, 31 temas: viagem, TI, negócios, carreira e entrevistas, comida, saúde e mais",
+   "Lembrete diário, pronúncia natural, 15 estilos de widget ou sua própria foto",
+   "Funciona offline. Sem conta, sem anúncios, sem coleta de dados"],
+  "Como funciona", ["Escolha o seu idioma e o idioma que você aprende.", "Adicione o widget do Blink Words à tela de bloqueio.", "Sempre que olhar o celular, verá uma palavra nova. Esconda as que já sabe com “já sei”."],
+  "Grátis e Premium", "Grátis: níveis A1 e A2 (cerca de 1.000 palavras) em todos os idiomas, widgets e revisões.",
+  "Premium, compra única sem assinatura: níveis B1–C1, temas, modo adivinhar, todos os estilos e sua própria foto.",
+  "Perguntas", [
+   ("Quais iPhones são compatíveis?", "Qualquer iPhone com iOS 17 ou posterior."),
+   ("É assinatura?", "Não. O Premium é pago uma única vez."),
+   ("Precisa de internet?", "Não. Todas as palavras estão no app, que funciona offline."),
+   ("Posso aprender inglês a partir do português?", "Sim. Qualquer um dos 8 idiomas pode ser o seu ou o que você aprende.")]),
+}
+
 def home(code):
     title, text = H[code]
+    cta, ft, feats, ht, steps, pt, free, prem, qt, faq = HX[code]
+    e = html.escape
+    b = f'<p>{e(text)}</p><p><a class="cta" href="{APPSTORE}">{e(cta)}</a></p>'
+    b += f'<h2>{e(ft)}</h2><ul>' + "".join(f"<li>{e(x)}</li>" for x in feats) + "</ul>"
+    b += f'<h2>{e(ht)}</h2><ol>' + "".join(f"<li>{e(x)}</li>" for x in steps) + "</ol>"
+    b += f'<h2>{e(pt)}</h2><div class="card"><p>{e(free)}</p><p>{e(prem)}</p></div>'
+    b += f'<h2>{e(qt)}</h2>' + "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in faq)
     n = NAV[code]
-    return title, f'<p>{html.escape(text)}</p><p><a href="privacy/">{n[1]}</a> · <a href="support/">{n[2]}</a></p>'
+    b += f'<p><a href="privacy/">{n[1]}</a> · <a href="support/">{n[2]}</a></p>'
+    return title, b
+
+LD = '<script type="application/ld+json">' + json.dumps({
+  "@context": "https://schema.org", "@type": "MobileApplication", "name": "Blink Words",
+  "operatingSystem": "iOS 17+", "applicationCategory": "EducationalApplication",
+  "description": "Lock Screen widget for learning vocabulary: a new word with IPA transcription and translation every time you look at your iPhone. 8 languages in any pair, 2,500+ words, levels A1-C1, 31 topics.",
+  "url": "https://weaaves.github.io/blinkwords/", "downloadUrl": APPSTORE,
+  "inLanguage": ["en", "uk", "de", "es", "fr", "pl", "it", "pt"],
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "author": {"@type": "Person", "name": "Artur Lisetskyi"}}, ensure_ascii=False) + '</script>'
 
 def page(builder, depth, current):
     prefix = "../" * depth
@@ -240,7 +401,8 @@ def page(builder, depth, current):
     first_title = builder("en")[0]
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(first_title)}</title><meta name="description" content="{html.escape(first_title)}">
+<title>{html.escape(first_title)}</title><meta name="description" content="{html.escape(H["en"][1] if depth == 0 else first_title)}">
+<meta property="og:title" content="{html.escape(first_title)}"><meta property="og:description" content="{html.escape(H["en"][1])}">{LD if depth == 0 else ""}
 <style>{CSS}</style></head><body><main>
 <header><a class="brand" href="{prefix or './'}">Blink Words</a><div class="langs">{buttons}</div></header>
 {''.join(sections)}
