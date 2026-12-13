@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://weaaves.github.io/sitemap.xml

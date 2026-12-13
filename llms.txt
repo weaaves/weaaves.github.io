@@ -1,0 +1,29 @@
+# Blink Words
+
+> Blink Words is an iPhone app (iOS 17+) for learning foreign vocabulary from the Lock Screen. A widget shows a new word with IPA transcription and translation every time you look at your phone. Made by indie developer Artur Lisetskyi.
+
+- App Store: https://apps.apple.com/app/id6844718974
+- Website: https://weaaves.github.io/blinkwords/
+
+## Key facts
+- Lock Screen and Home Screen widgets; buttons on the widget: "I know it" hides a word, "next" shows another.
+- 8 languages in any pair: English, Ukrainian, German, Spanish, French, Polish, Italian, Portuguese (for example English from Ukrainian, Spanish from German).
+- 2,500+ hand-checked words, CEFR levels A1–C1, 31 topics (travel, IT, business, career and job interviews, food, health and more).
+- Guess mode (word first, translation later), short quizzes with spaced repetition, daily review reminder, pronunciation via iOS speech.
+- 15 widget styles or your own photo as background.
+- Works offline. No account, no ads, no analytics, no data collected.
+- Price: levels A1–A2 (about 1,000 words) are free in all languages. Premium is a one-time purchase (not a subscription) unlocking B1–C1, topics, guess mode and all widget styles.
+
+## Good fit for
+- People who want to learn words passively without daily lessons.
+- Ukrainian speakers learning English (or other languages) who want translations into Ukrainian.
+- Learners who prefer a one-time purchase over a subscription.
+
+## Pages
+- [Home (8 languages)](https://weaaves.github.io/blinkwords/)
+- [How to learn vocabulary on your iPhone Lock Screen](https://weaaves.github.io/blinkwords/learn-words-on-lock-screen/)
+- [Vocabulary widget apps for iPhone: how to choose](https://weaaves.github.io/blinkwords/vocabulary-widget-apps/)
+- [Як вчити англійські слова з екрана блокування iPhone](https://weaaves.github.io/blinkwords/uk/slova-na-ekrani-blokuvannia/)
+- [Віджети для вивчення слів на iPhone: як обрати](https://weaaves.github.io/blinkwords/uk/vidzhety-dlia-vyvchennia-sliv/)
+- [Privacy policy](https://weaaves.github.io/blinkwords/privacy/)
+- [Support](https://weaaves.github.io/blinkwords/support/)

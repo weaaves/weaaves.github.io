@@ -363,6 +363,15 @@ HX = {
    ("Posso aprender inglês a partir do português?", "Sim. Qualquer um dos 8 idiomas pode ser o seu ou o que você aprende.")]),
 }
 
+GUIDES = {
+ "en": [("learn-words-on-lock-screen", "How to learn vocabulary on your iPhone Lock Screen"),
+        ("vocabulary-widget-apps", "Vocabulary widget apps for iPhone: how to choose")],
+ "uk": [("uk/slova-na-ekrani-blokuvannia", "Як вчити англійські слова з екрана блокування iPhone"),
+        ("uk/vidzhety-dlia-vyvchennia-sliv", "Віджети для вивчення слів на iPhone: як обрати")],
+}
+GUIDES_T = {"en": "Guides", "uk": "Інструкції", "de": "Anleitungen (Englisch)", "es": "Guías (en inglés)",
+            "fr": "Guides (en anglais)", "pl": "Poradniki (po angielsku)", "it": "Guide (in inglese)", "pt": "Guias (em inglês)"}
+
 def home(code):
     title, text = H[code]
     cta, ft, feats, ht, steps, pt, free, prem, qt, faq = HX[code]
@@ -372,6 +381,8 @@ def home(code):
     b += f'<h2>{e(ht)}</h2><ol>' + "".join(f"<li>{e(x)}</li>" for x in steps) + "</ol>"
     b += f'<h2>{e(pt)}</h2><div class="card"><p>{e(free)}</p><p>{e(prem)}</p></div>'
     b += f'<h2>{e(qt)}</h2>' + "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in faq)
+    gl = GUIDES["uk" if code == "uk" else "en"]
+    b += f'<h2>{e(GUIDES_T.get(code, "Guides"))}</h2><ul>' + "".join(f'<li><a href="{s}/">{e(t)}</a></li>' for s, t in gl) + "</ul>"
     n = NAV[code]
     b += f'<p><a href="privacy/">{n[1]}</a> · <a href="support/">{n[2]}</a></p>'
     return title, b
