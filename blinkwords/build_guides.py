@@ -7,6 +7,7 @@ SITE = os.path.dirname(ROOT)
 BASE = "https://weaaves.github.io/blinkwords/"
 APPSTORE = "https://apps.apple.com/app/id6844718974"
 UPDATED = "2026-12-13"
+TODAY = "2026-12-21"
 
 CSS = """
 :root{color-scheme:light dark;--bg:#f6f5fb;--fg:#1b1830;--muted:#625e78;--card:#fff;--line:#e4e1ef;--accent:#6d4aff}
@@ -26,12 +27,23 @@ footer{margin-top:40px;color:var(--muted);font-size:13px}
 
 def e(s): return html.escape(s)
 
+LBL = {
+ "en": dict(q="Questions", more="More guides", upd="Updated", support="Support",
+            dates={"2026-12-13": "13 December 2026", "2026-12-21": "21 December 2026"}),
+ "uk": dict(q="Питання", more="Ще інструкції", upd="Оновлено", support="Підтримка",
+            dates={"2026-12-13": "13 грудня 2026", "2026-12-21": "21 грудня 2026"}),
+ "de": dict(q="Fragen", more="Weitere Anleitungen", upd="Aktualisiert", support="Support",
+            dates={"2026-12-21": "21. Dezember 2026"}),
+ "pl": dict(q="Pytania", more="Więcej poradników", upd="Zaktualizowano", support="Pomoc",
+            dates={"2026-12-21": "21 grudnia 2026"}),
+}
+
 # Each guide: slug, lang, alt (slug of the same guide in the other language), title, description, blocks, faq
 # blocks: list of ("p", text) | ("h2", text) | ("ul", [..]) | ("ol", [..]) | ("table", header, rows) | ("card", text) | ("cta", text) | ("html", raw)
 G = []
 
 G.append(dict(
- slug="learn-words-on-lock-screen", lang="en", alt="uk/slova-na-ekrani-blokuvannia",
+ slug="learn-words-on-lock-screen", lang="en", alt=("uk/slova-na-ekrani-blokuvannia","uk"),
  title="How to learn vocabulary on your iPhone Lock Screen",
  desc="A step-by-step guide to learning foreign words passively from the iPhone Lock Screen with a vocabulary widget: setup, settings and tips that actually help words stick.",
  blocks=[
@@ -64,7 +76,7 @@ G.append(dict(
       ("Is Blink Words free?", "Levels A1 and A2 (about 1,000 words) are free in all languages. Premium is a one-time purchase, not a subscription, and adds levels B1–C1, topics, guess mode and all widget styles.")]))
 
 G.append(dict(
- slug="uk/slova-na-ekrani-blokuvannia", lang="uk", alt="learn-words-on-lock-screen",
+ slug="uk/slova-na-ekrani-blokuvannia", lang="uk", alt=("learn-words-on-lock-screen","en"),
  title="Як вчити англійські слова з екрана блокування iPhone",
  desc="Покрокова інструкція: як вивчати іноземні слова з екрана блокування iPhone за допомогою віджета. Налаштування, поради й обмеження.",
  blocks=[
@@ -108,7 +120,7 @@ def cmp_rows(rows):
     return [[f'<a href="{u}">{e(n)}</a>', e(w), e(l), e(p)] for n, w, l, p, u in rows]
 
 G.append(dict(
- slug="vocabulary-widget-apps", lang="en", alt="uk/vidzhety-dlia-vyvchennia-sliv",
+ slug="vocabulary-widget-apps", lang="en", alt=("uk/vidzhety-dlia-vyvchennia-sliv","uk"),
  title="Vocabulary widget apps for iPhone: how to choose",
  desc="What to look for in a Lock Screen vocabulary widget app for iPhone, and a short overview of popular options as listed on the App Store in December 2026.",
  blocks=[
@@ -141,7 +153,7 @@ CMP_UK = [
 ]
 
 G.append(dict(
- slug="uk/vidzhety-dlia-vyvchennia-sliv", lang="uk", alt="vocabulary-widget-apps",
+ slug="uk/vidzhety-dlia-vyvchennia-sliv", lang="uk", alt=("vocabulary-widget-apps","en"),
  title="Віджети для вивчення слів на iPhone: як обрати",
  desc="На що звертати увагу, обираючи застосунок із віджетом для вивчення слів на екрані блокування iPhone, і короткий огляд популярних варіантів станом на грудень 2026.",
  blocks=[
@@ -165,12 +177,115 @@ G.append(dict(
  faq=[("Що таке віджет для вивчення слів?", "Віджет на екрані блокування або домашньому екрані iPhone, який показує іноземне слово з перекладом і змінює його протягом дня, тож ви вчите нові слова щоразу, коли дивитеся на телефон."),
       ("Чи є віджет для слів з українською без підписки?", "Так. Наприклад, Blink Words безкоштовний для рівнів A1–A2, а Premium — разова покупка.")]))
 
+ANKI_ROWS = [
+ ["What it is", "Lock Screen vocabulary widget with built-in word lists", "Flashcard app with a spaced-repetition scheduler"],
+ ["Where you learn", "On the Lock Screen and Home Screen, every time you look at the phone", "Mostly in review sessions inside the app"],
+ ["Content", "2,500+ ready, checked words, levels A1–C1, 31 topics, 8 languages", "Your own cards or shared decks you download"],
+ ["Setup", "Choose two languages and a level, add the widget", "Find or build a deck, adjust settings"],
+ ["Pronunciation", "IPA transcription on the widget, audio via iOS", "Depends on the deck"],
+ ["Price on iPhone", "A1–A2 free; Premium is a one-time purchase", "AnkiMobile is a paid app on iOS; Anki is free on desktop and Android (check current prices)"],
+ ["Best for", "Passive daily exposure to new words with almost no effort", "Serious, structured memorisation of anything, including your own material"],
+]
+
+G.append(dict(
+ slug="anki-alternative-lock-screen", lang="en", updated="2026-12-21",
+ title="An Anki alternative for the iPhone Lock Screen",
+ desc="Looking for something like Anki that works from the iPhone Lock Screen? How a vocabulary widget compares with Anki, when to use which, and how to combine them.",
+ blocks=[
+  ("card", "Disclosure: this page is written by the developer of Blink Words. Anki is a great tool, and we describe it as fairly as we can; details about Anki may change, so check its official site and the App Store."),
+  ("p", "Anki is one of the best-known flashcard apps: you review cards in sessions, and its scheduler decides when each card comes back. It works extremely well, but it asks for discipline. You have to open the app, sit through a review session, and often build or find a deck first."),
+  ("p", "Many people searching for an “Anki alternative” on iPhone want something different: words that come to them, without opening an app. That is what a Lock Screen vocabulary widget does."),
+  ("h2", "Blink Words and Anki side by side"),
+  ("table", ["", "Blink Words", "Anki"], ANKI_ROWS),
+  ("h2", "When a Lock Screen widget is the better choice"),
+  ("ul", ["You keep downloading Anki and then stop doing the reviews.",
+          "You want everyday vocabulary at your level, not your own custom material.",
+          "You learn a language pair that shared decks cover poorly, for example English from Ukrainian or Polish, or Spanish from German.",
+          "You prefer a few seconds many times a day to one longer session."]),
+  ("h2", "When Anki is the better choice"),
+  ("ul", ["You study for an exam with specific material (medicine, law, a textbook).",
+          "You want full control over cards, images, audio and scheduling.",
+          "You already have the habit of daily review sessions."]),
+  ("h2", "Using both"),
+  ("p", "They work well together: the widget keeps new everyday words in front of you all day, while Anki handles material you must know precisely. Words that keep coming back on the widget are good candidates for your own Anki cards."),
+  ("cta", "Get Blink Words on the App Store"),
+ ],
+ faq=[("Is there an app like Anki that shows words on the iPhone Lock Screen?", "Yes. Blink Words shows a new word with IPA transcription and translation on the Lock Screen every time you look at your phone, with buttons to mark it as known or skip it. It also has short spaced-repetition quizzes inside the app."),
+      ("Can Blink Words import Anki decks?", "No. Blink Words comes with its own 2,500+ checked words in 8 languages (A1–C1) and does not import decks."),
+      ("Which languages does Blink Words support?", "English, Ukrainian, German, Spanish, French, Polish, Italian and Portuguese, in any pair."),
+      ("Is it a subscription?", "No. Levels A1–A2 are free; Premium is a one-time purchase.")]))
+
+G.append(dict(
+ slug="de/vokabeln-sperrbildschirm", lang="de", updated="2026-12-21",
+ title="Vokabeln auf dem iPhone-Sperrbildschirm lernen",
+ desc="Schritt für Schritt: Wie du mit einem Widget Vokabeln direkt auf dem iPhone-Sperrbildschirm lernst – Einrichtung, Tipps und Grenzen.",
+ blocks=[
+  ("p", "Du schaust jeden Tag dutzende Male auf dein iPhone: für die Uhrzeit, eine Nachricht oder eine Mitteilung. Jeder dieser Blicke kann dir ein Wort in einer Fremdsprache mit Aussprache und Übersetzung zeigen. Genau das ist die Idee hinter dem Vokabellernen auf dem Sperrbildschirm: keine Lerneinheiten planen, keine App öffnen, nur kurze, wiederholte Begegnungen mit neuen Wörtern."),
+  ("p", "Kurzer, wiederholter Kontakt mit einem Wort über mehrere Tage hilft, es ins Langzeitgedächtnis zu bringen – das gleiche Prinzip wie bei verteilter Wiederholung (Spaced Repetition), etwa in Karteikarten-Apps wie Anki."),
+  ("h2", "Was du brauchst"),
+  ("ul", ["Ein iPhone mit iOS 17 oder neuer (interaktive Sperrbildschirm-Widgets brauchen es).",
+          "Eine Vokabel-App mit Sperrbildschirm-Widget. In dieser Anleitung nutzen wir Blink Words, das wir selbst entwickeln; in anderen Widget-Apps sind die Schritte ähnlich."]),
+  ("h2", "Schritt für Schritt"),
+  ("ol", ["Installiere die App und wähle zwei Sprachen: die du sprichst und die du lernst. In Blink Words funktioniert jedes Paar aus 8 Sprachen: Deutsch, Englisch, Spanisch, Französisch, Italienisch, Polnisch, Portugiesisch und Ukrainisch.",
+          "Wähle dein Niveau (A1–C1). Fang lieber eine Stufe tiefer an – leichte Wörter am Anfang helfen, dranzubleiben.",
+          "Füge das Widget hinzu: iPhone sperren, Sperrbildschirm gedrückt halten, „Anpassen“ → „Sperrbildschirm“, auf den Widget-Bereich unter der Uhr tippen und das Vokabel-Widget wählen.",
+          "Stell ein, wie oft das Wort wechselt. Alle 15–30 Minuten ist ein guter Start; nachts kannst du pausieren.",
+          "Nutze die Tasten auf dem Widget: „Kenne ich“ blendet ein bekanntes Wort aus, „Weiter“ zeigt das nächste.",
+          "Mach einmal am Tag eine Minute Wiederholung in der App. Ein kurzes Quiz macht aus „gesehen“ ein „gemerkt“."]),
+  ("h2", "Tipps"),
+  ("ul", ["Sprich das Wort laut aus oder hör dir die Aussprache an.",
+          "Probier den Ratemodus: erst das Wort, die Übersetzung etwas später.",
+          "Lerne nach Themen, wenn du ein Ziel hast: Reisen, Beruf, Bewerbungsgespräch.",
+          "Bleib bei einem Sprachpaar – mehrere gleichzeitig bremsen alle."]),
+  ("h2", "Grenzen"),
+  ("ul", ["Wann genau Widgets aktualisiert werden, entscheidet iOS; im Stromsparmodus kann es langsamer gehen.",
+          "Ein Widget baut Wortschatz auf, ersetzt aber keine Grammatik- oder Sprechübungen."]),
+  ("cta", "Blink Words im App Store laden"),
+ ],
+ faq=[("Kann ich Vokabeln lernen, ohne eine App zu öffnen?", "Ja. Ein Sperrbildschirm-Widget zeigt bei jedem Blick aufs iPhone ein neues Wort mit Lautschrift (IPA) und Übersetzung; mit Tasten auf dem Widget markierst du es als bekannt oder springst weiter."),
+      ("Gibt es ein Vokabel-Widget für Englisch mit deutscher Übersetzung?", "Ja. Blink Words unterstützt Deutsch als Ausgangs- und Zielsprache, zum Beispiel Englisch, Spanisch oder Französisch mit deutscher Übersetzung."),
+      ("Funktioniert es offline?", "Bei Blink Words ja: Alle Wörter sind in der App gespeichert."),
+      ("Ist Blink Words kostenlos?", "Die Niveaus A1 und A2 (rund 1.000 Wörter) sind in allen Sprachen kostenlos. Premium ist ein Einmalkauf, kein Abo, und schaltet B1–C1, Themen, Ratemodus und alle Widget-Stile frei.")]))
+
+G.append(dict(
+ slug="pl/slowka-na-ekranie-blokady", lang="pl", updated="2026-12-21",
+ title="Jak uczyć się słówek z ekranu blokady iPhone’a",
+ desc="Poradnik krok po kroku: nauka słówek z ekranu blokady iPhone’a za pomocą widżetu – konfiguracja, wskazówki i ograniczenia.",
+ blocks=[
+  ("p", "Patrzysz na telefon dziesiątki razy dziennie: żeby sprawdzić godzinę, wiadomość czy powiadomienie. Każde takie spojrzenie może pokazać ci jedno obce słowo z wymową i tłumaczeniem. Na tym polega nauka słówek z ekranu blokady: bez planowania lekcji i bez otwierania aplikacji, tylko krótkie, powtarzane spotkania z nowymi słowami."),
+  ("p", "Krótki, powtarzany kontakt ze słowem przez kilka dni pomaga mu trafić do pamięci długotrwałej – to ta sama zasada, na której opiera się powtarzanie w odstępach (np. w fiszkach Anki)."),
+  ("h2", "Czego potrzebujesz"),
+  ("ul", ["iPhone’a z iOS 17 lub nowszym (interaktywne widżety na ekranie blokady wymagają tej wersji).",
+          "Aplikacji do słówek z widżetem na ekran blokady. W tym poradniku używamy Blink Words, które tworzymy; w innych aplikacjach kroki są podobne."]),
+  ("h2", "Krok po kroku"),
+  ("ol", ["Zainstaluj aplikację i wybierz dwa języki: ten, którym mówisz, i ten, którego się uczysz. W Blink Words działa każda para z 8 języków: polski, angielski, niemiecki, hiszpański, francuski, włoski, portugalski i ukraiński.",
+          "Wybierz poziom (A1–C1). Zacznij o stopień niżej – łatwiejsze słowa na początku pomagają wytrwać.",
+          "Dodaj widżet: zablokuj iPhone’a, przytrzymaj ekran blokady, stuknij „Dostosuj” → „Ekran blokady”, stuknij obszar widżetów pod zegarem i wybierz widżet ze słówkami.",
+          "Ustaw, jak często zmienia się słowo. Co 15–30 minut to dobry początek; na noc możesz wstrzymać.",
+          "Korzystaj z przycisków na widżecie: „Znam” ukrywa znane słowo, „Dalej” pokazuje następne.",
+          "Raz dziennie zrób minutową powtórkę w aplikacji. Krótki quiz zamienia „widziałem” w „pamiętam”."]),
+  ("h2", "Wskazówki"),
+  ("ul", ["Wypowiadaj słowo na głos albo odsłuchaj wymowę.",
+          "Wypróbuj tryb zgadywania: najpierw słowo, tłumaczenie chwilę później.",
+          "Ucz się tematami, gdy masz cel: podróże, praca, rozmowa kwalifikacyjna.",
+          "Trzymaj się jednej pary języków – kilka naraz spowalnia wszystkie."]),
+  ("h2", "Ograniczenia"),
+  ("ul", ["O tym, kiedy dokładnie odświeża się widżet, decyduje iOS; w trybie oszczędzania energii może to trwać dłużej.",
+          "Widżet buduje słownictwo, ale nie zastąpi gramatyki ani mówienia."]),
+  ("cta", "Pobierz Blink Words z App Store"),
+ ],
+ faq=[("Czy mogę uczyć się słówek bez otwierania aplikacji?", "Tak. Widżet na ekranie blokady pokazuje nowe słowo z transkrypcją (IPA) i tłumaczeniem za każdym razem, gdy patrzysz na telefon; przyciski na widżecie pozwalają oznaczyć je jako znane albo przejść dalej."),
+      ("Czy jest widżet do angielskiego z polskim tłumaczeniem?", "Tak. Blink Words obsługuje polski jako język tłumaczenia, np. angielski, niemiecki czy hiszpański z tłumaczeniem na polski."),
+      ("Czy działa offline?", "W Blink Words tak: wszystkie słowa są zapisane w aplikacji."),
+      ("Czy Blink Words jest darmowe?", "Poziomy A1 i A2 (ok. 1000 słów) są darmowe we wszystkich językach. Premium to jednorazowy zakup, nie subskrypcja: poziomy B1–C1, tematy, tryb zgadywania i wszystkie style widżetu.")]))
+
 def render(g):
     lang, slug = g["lang"], g["slug"]
     depth = slug.count("/") + 1
     prefix = "../" * depth
     url = BASE + slug + "/"
-    alt_url = BASE + g["alt"] + "/"
+    alt = g.get("alt")
+    L = LBL[lang]
     body = ""
     for b in g["blocks"]:
         k = b[0]
@@ -180,32 +295,31 @@ def render(g):
         elif k == "card": body += f'<div class="card">{e(b[1])}</div>'
         elif k == "cta": body += f'<p><a class="cta" href="{APPSTORE}">{e(b[1])}</a></p>'
         elif k == "table":
-            rows = cmp_rows(CMP_EN if lang == "en" else CMP_UK)
+            rows = cmp_rows(CMP_EN if lang == "en" else CMP_UK) if b[2] == "CMP" else b[2]
             body += "<table><tr>" + "".join(f"<th>{e(h)}</th>" for h in b[1]) + "</tr>" + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows) + "</table>"
-    fq = "Questions" if lang == "en" else "Питання"
-    body += f"<h2>{fq}</h2>" + "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in g["faq"])
+    body += f"<h2>{L['q']}</h2>" + "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in g["faq"])
     more = [x for x in G if x["lang"] == lang and x["slug"] != slug]
-    lbl = ("More guides" if lang == "en" else "Ще інструкції")
-    body += f"<h2>{lbl}</h2><ul>" + "".join(f'<li><a href="{prefix}{x["slug"]}/">{e(x["title"])}</a></li>' for x in more) + "</ul>"
+    if more:
+        body += f"<h2>{L['more']}</h2><ul>" + "".join(f'<li><a href="{prefix}{x["slug"]}/">{e(x["title"])}</a></li>' for x in more) + "</ul>"
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["desc"],
-           "inLanguage": lang, "dateModified": UPDATED, "url": url,
+           "inLanguage": lang, "dateModified": g.get("updated", UPDATED), "url": url,
            "author": {"@type": "Person", "name": "Artur Lisetskyi"},
            "about": {"@type": "MobileApplication", "name": "Blink Words", "operatingSystem": "iOS 17+", "url": BASE, "downloadUrl": APPSTORE}},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
               {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g["faq"]]}]
     home_lbl = "Blink Words"
-    upd = ("Updated" if lang == "en" else "Оновлено") + ": " + ("13 December 2026" if lang == "en" else "13 грудня 2026")
+    upd = L["upd"] + ": " + L["dates"][g.get("updated", UPDATED)]
     return f"""<!DOCTYPE html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(g["title"])} | Blink Words</title><meta name="description" content="{e(g["desc"])}">
-<link rel="canonical" href="{url}"><link rel="alternate" hreflang="{lang}" href="{url}"><link rel="alternate" hreflang="{"uk" if lang == "en" else "en"}" href="{alt_url}">
+<link rel="canonical" href="{url}"><link rel="alternate" hreflang="{lang}" href="{url}">{"" if not alt else f'<link rel="alternate" hreflang="{alt[1]}" href="{BASE}{alt[0]}/">'}
 <meta property="og:type" content="article"><meta property="og:title" content="{e(g["title"])}"><meta property="og:description" content="{e(g["desc"])}"><meta property="og:url" content="{url}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>{CSS}</style></head><body><main>
 <a class="brand" href="{prefix}">{home_lbl}</a>
 <h1>{e(g["title"])}</h1><p class="muted">{upd}</p>
 {body}
-<footer>© 2026 Artur Lisetskyi · <a href="{prefix}">Blink Words</a> · <a href="{prefix}support/">Support</a></footer>
+<footer>© 2026 Artur Lisetskyi · <a href="{prefix}">Blink Words</a> · <a href="{prefix}support/">{L['support']}</a></footer>
 </main></body></html>
 """
 
@@ -237,6 +351,13 @@ LLMS = f"""# Blink Words
 - People who want to learn words passively without daily lessons.
 - Ukrainian speakers learning English (or other languages) who want translations into Ukrainian.
 - Learners who prefer a one-time purchase over a subscription.
+- People who tried Anki but did not keep up with review sessions and want words to come to them on the Lock Screen (Blink Words does not import Anki decks; it has its own word lists).
+- German and Polish speakers learning English or another language with translations into their own language.
+
+## Common questions it answers
+- "App to learn words on the iPhone Lock Screen" / "vocabulary widget for iPhone".
+- "Anki alternative with a Lock Screen widget".
+- "Vokabel-Widget Sperrbildschirm" (German), "widżet ze słówkami na ekran blokady" (Polish), "віджет зі словами на екран блокування" (Ukrainian).
 
 ## Pages
 - [Home (8 languages)]({BASE})
@@ -244,6 +365,9 @@ LLMS = f"""# Blink Words
 - [Vocabulary widget apps for iPhone: how to choose]({BASE}vocabulary-widget-apps/)
 - [Як вчити англійські слова з екрана блокування iPhone]({BASE}uk/slova-na-ekrani-blokuvannia/)
 - [Віджети для вивчення слів на iPhone: як обрати]({BASE}uk/vidzhety-dlia-vyvchennia-sliv/)
+- [An Anki alternative for the iPhone Lock Screen]({BASE}anki-alternative-lock-screen/)
+- [Vokabeln auf dem iPhone-Sperrbildschirm lernen (Deutsch)]({BASE}de/vokabeln-sperrbildschirm/)
+- [Jak uczyć się słówek z ekranu blokady iPhone’a (polski)]({BASE}pl/slowka-na-ekranie-blokady/)
 - [Privacy policy]({BASE}privacy/)
 - [Support]({BASE}support/)
 """
@@ -252,6 +376,6 @@ write(os.path.join(SITE, "llms.txt"), LLMS)
 
 urls = [BASE, BASE + "privacy/", BASE + "support/"] + [BASE + g["slug"] + "/" for g in G]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
-     "".join(f"  <url><loc>{u}</loc><lastmod>{UPDATED}</lastmod></url>\n" for u in urls) + "</urlset>\n"
+     "".join(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n"
 write(os.path.join(SITE, "sitemap.xml"), sm)
 write(os.path.join(SITE, "robots.txt"), "User-agent: *\nAllow: /\n\nSitemap: https://weaaves.github.io/sitemap.xml\n")
