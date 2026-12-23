@@ -7,7 +7,7 @@ SITE = os.path.dirname(ROOT)
 BASE = "https://weaaves.github.io/blinkwords/"
 APPSTORE = "https://apps.apple.com/app/id6844718974"
 UPDATED = "2026-12-13"
-TODAY = "2026-12-21"
+TODAY = "2026-12-23"
 
 CSS = """
 :root{color-scheme:light dark;--bg:#f6f5fb;--fg:#1b1830;--muted:#625e78;--card:#fff;--line:#e4e1ef;--accent:#6d4aff}
@@ -29,9 +29,9 @@ def e(s): return html.escape(s)
 
 LBL = {
  "en": dict(q="Questions", more="More guides", upd="Updated", support="Support",
-            dates={"2026-12-13": "13 December 2026", "2026-12-21": "21 December 2026"}),
+            dates={"2026-12-13": "13 December 2026", "2026-12-21": "21 December 2026", "2026-12-23": "23 December 2026"}),
  "uk": dict(q="Питання", more="Ще інструкції", upd="Оновлено", support="Підтримка",
-            dates={"2026-12-13": "13 грудня 2026", "2026-12-21": "21 грудня 2026"}),
+            dates={"2026-12-13": "13 грудня 2026", "2026-12-21": "21 грудня 2026", "2026-12-23": "23 грудня 2026"}),
  "de": dict(q="Fragen", more="Weitere Anleitungen", upd="Aktualisiert", support="Support",
             dates={"2026-12-21": "21. Dezember 2026"}),
  "pl": dict(q="Pytania", more="Więcej poradników", upd="Zaktualizowano", support="Pomoc",
@@ -279,6 +279,11 @@ G.append(dict(
       ("Czy działa offline?", "W Blink Words tak: wszystkie słowa są zapisane w aplikacji."),
       ("Czy Blink Words jest darmowe?", "Poziomy A1 i A2 (ok. 1000 słów) są darmowe we wszystkich językach. Premium to jednorazowy zakup, nie subskrypcja: poziomy B1–C1, tematy, tryb zgadywania i wszystkie style widżetu.")]))
 
+import sys
+sys.path.insert(0, ROOT)
+import exam_pages
+exam_pages.add(G)
+
 def render(g):
     lang, slug = g["lang"], g["slug"]
     depth = slug.count("/") + 1
@@ -297,6 +302,8 @@ def render(g):
         elif k == "table":
             rows = cmp_rows(CMP_EN if lang == "en" else CMP_UK) if b[2] == "CMP" else b[2]
             body += "<table><tr>" + "".join(f"<th>{e(h)}</th>" for h in b[1]) + "</tr>" + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows) + "</table>"
+        elif k == "words":
+            body += "<table><tr>" + "".join(f"<th>{e(h)}</th>" for h in b[1]) + "</tr>" + "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in b[2]) + "</table>"
     body += f"<h2>{L['q']}</h2>" + "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in g["faq"])
     more = [x for x in G if x["lang"] == lang and x["slug"] != slug]
     if more:
@@ -341,8 +348,9 @@ LLMS = f"""# Blink Words
 ## Key facts
 - Lock Screen and Home Screen widgets; buttons on the widget: "I know it" hides a word, "next" shows another.
 - 8 languages in any pair: English, Ukrainian, German, Spanish, French, Polish, Italian, Portuguese (for example English from Ukrainian, Spanish from German).
-- 2,500+ hand-checked words, CEFR levels A1–C1, 31 topics (travel, IT, business, career and job interviews, food, health and more).
-- Guess mode (word first, translation later), short quizzes with spaced repetition, daily review reminder, pronunciation via iOS speech.
+- 2,800+ hand-checked words, CEFR levels A1–C1, 31 topics (travel, IT, business, career and job interviews, food, health and more).
+- Exam word sets (since version 1.0.3, December 2026): НМТ English for Ukraine (378 words, A2–B2), IELTS / TOEFL (388 words, B1–C1), Goethe-Zertifikat A1–B1 (367 German words); for other languages the same lists appear as level sets. Several sets can be on at once; first 20 words of each set free. These are the developer's own selections, not official exam lists.
+- Guess mode (word first, translation later), short quizzes with spaced repetition, daily reminder with day streak, progress stats, tap a word on the widget to open its card, pronunciation via iOS speech.
 - 15 widget styles or your own photo as background.
 - Works offline. No account, no ads, no analytics, no data collected.
 - Price: levels A1–A2 (about 1,000 words) are free in all languages. Premium is a one-time purchase (not a subscription) unlocking B1–C1, topics, guess mode and all widget styles.
@@ -357,6 +365,7 @@ LLMS = f"""# Blink Words
 ## Common questions it answers
 - "App to learn words on the iPhone Lock Screen" / "vocabulary widget for iPhone".
 - "Anki alternative with a Lock Screen widget".
+- "Words for NMT English" / "слова для НМТ з англійської", "IELTS vocabulary app", "Goethe A1 Wortschatz app".
 - "Vokabel-Widget Sperrbildschirm" (German), "widżet ze słówkami na ekran blokady" (Polish), "віджет зі словами на екран блокування" (Ukrainian).
 
 ## Pages
@@ -368,6 +377,11 @@ LLMS = f"""# Blink Words
 - [An Anki alternative for the iPhone Lock Screen]({BASE}anki-alternative-lock-screen/)
 - [Vokabeln auf dem iPhone-Sperrbildschirm lernen (Deutsch)]({BASE}de/vokabeln-sperrbildschirm/)
 - [Jak uczyć się słówek z ekranu blokady iPhone’a (polski)]({BASE}pl/slowka-na-ekranie-blokady/)
+- [IELTS and TOEFL vocabulary on your iPhone Lock Screen]({BASE}ielts-toefl-vocabulary/)
+- [Goethe-Zertifikat A1–B1 vocabulary on your iPhone Lock Screen]({BASE}goethe-zertifikat-vocabulary/)
+- [Слова для НМТ з англійської (українською)]({BASE}uk/slova-dlia-nmt-z-angliiskoi/)
+- [Слова для IELTS і TOEFL (українською)]({BASE}uk/slova-dlia-ielts/)
+- [Німецькі слова для Goethe-Zertifikat A1–B1 (українською)]({BASE}uk/slova-dlia-goethe-zertifikat/)
 - [Privacy policy]({BASE}privacy/)
 - [Support]({BASE}support/)
 """

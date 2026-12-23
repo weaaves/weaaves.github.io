@@ -365,15 +365,21 @@ HX = {
 
 GUIDES = {
  "en": [("learn-words-on-lock-screen", "How to learn vocabulary on your iPhone Lock Screen"),
+        ("ielts-toefl-vocabulary", "IELTS and TOEFL vocabulary on your iPhone Lock Screen"),
+        ("goethe-zertifikat-vocabulary", "Goethe-Zertifikat A1–B1 vocabulary on your iPhone Lock Screen"),
         ("vocabulary-widget-apps", "Vocabulary widget apps for iPhone: how to choose"),
         ("anki-alternative-lock-screen", "An Anki alternative for the iPhone Lock Screen")],
  "de": [("de/vokabeln-sperrbildschirm", "Vokabeln auf dem iPhone-Sperrbildschirm lernen"),
+        ("ielts-toefl-vocabulary", "IELTS and TOEFL vocabulary (English)"),
         ("anki-alternative-lock-screen", "An Anki alternative for the iPhone Lock Screen (English)"),
         ("vocabulary-widget-apps", "Vocabulary widget apps for iPhone (English)")],
  "pl": [("pl/slowka-na-ekranie-blokady", "Jak uczyć się słówek z ekranu blokady iPhone’a"),
         ("anki-alternative-lock-screen", "An Anki alternative for the iPhone Lock Screen (English)"),
         ("vocabulary-widget-apps", "Vocabulary widget apps for iPhone (English)")],
- "uk": [("uk/slova-na-ekrani-blokuvannia", "Як вчити англійські слова з екрана блокування iPhone"),
+ "uk": [("uk/slova-dlia-nmt-z-angliiskoi", "Слова для НМТ з англійської на екрані блокування"),
+        ("uk/slova-dlia-ielts", "Слова для IELTS і TOEFL"),
+        ("uk/slova-dlia-goethe-zertifikat", "Німецькі слова для Goethe-Zertifikat A1–B1"),
+        ("uk/slova-na-ekrani-blokuvannia", "Як вчити англійські слова з екрана блокування iPhone"),
         ("uk/vidzhety-dlia-vyvchennia-sliv", "Віджети для вивчення слів на iPhone: як обрати")],
 }
 GUIDES_T = {"en": "Guides", "uk": "Інструкції", "de": "Anleitungen", "es": "Guías (en inglés)",
