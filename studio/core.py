@@ -3,6 +3,8 @@
 import html, json, os
 
 BASE = "https://lisetskyi.com"
+# Bing Webmaster Tools verification for the site root (do not remove)
+VERIFY = '<meta name="msvalidate.01" content="0533B8584046E1943962180743E3EFC0">'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EMAIL = "lumisupport52@gmail.com"
 OWNER = "Artur Lisetskyi"
@@ -167,7 +169,7 @@ def head(title, desc, lang, canonical, alternates=None, ld=None, app=None, extra
     ldj = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' if ld else ""
     img = og_image or (f"/assets/apps/{app['slug']}/icon.png" if app else "/assets/apps/blinkwords/icon.png")
     return f"""<!DOCTYPE html>
-<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{lang}"><head><meta charset="utf-8">{VERIFY if canonical == "/" else ""}<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{BASE}{canonical}">{alt}
 <link rel="icon" href="{img}">
