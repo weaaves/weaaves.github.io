@@ -1,9 +1,10 @@
 # Сторінки застосунку «Тести ПДР»: політика приватності та підтримка. Запуск: python3 pdr/build.py
 import re, pathlib
 R = pathlib.Path(__file__).parent
-css = re.search(r'<style>(.*?)</style>', (R.parent / 'blinkwords/privacy/index.html').read_text(), re.S).group(1)
-css = css.replace('--accent:#6d4aff', '--accent:#1f56a8').replace('--accent:#a996ff', '--accent:#8db8f5')
-css = css.replace('--bg:#f6f5fb', '--bg:#eef2f7').replace('--bg:#0f0d1a', '--bg:#0d1117').replace('--card:#1a1729', '--card:#18202a').replace('--line:#2c2842', '--line:#2a3542')
+import sys
+sys.path.insert(0, str(R.parent / 'studio'))
+import core
+APP = core.BY_SLUG['pdr']
 M = '<a href="mailto:lumisupport52@gmail.com">lumisupport52@gmail.com</a>'
 AP = '<a href="https://www.apple.com/legal/privacy/">Apple</a>'
 NAME = {'uk': 'Тести ПДР', 'en': 'Тести ПДР (Ukrainian driving theory tests)'}
@@ -60,14 +61,11 @@ for page, langs in P.items():
     secs = ''
     for l, (t, body) in langs.items():
         cur = [' aria-current="page"' if page == p else '' for p in ('privacy', 'support')]
-        secs += (f'<section lang="{l}"{" class=on" if l == "uk" else ""} data-title="{t} · Тести ПДР"><nav><a href="../privacy/#{l}"{cur[0]}>{NAV[l][0]}</a> '
-                 f'<a href="../support/#{l}"{cur[1]}>{NAV[l][1]}</a></nav><h1>{t}</h1>{body}<footer>© 2026 Artur Lisetskyi</footer></section>\n')
+        secs += (f'<section lang="{l}"{" class=on" if l == "uk" else ""} data-title="{t} · Тести ПДР"><p class="small"><a href="/pdr/privacy/#{l}"{cur[0]}>{NAV[l][0]}</a> · '
+                 f'<a href="/pdr/support/#{l}"{cur[1]}>{NAV[l][1]}</a></p><h1>{t}</h1>{body}</section>\n')
     t = langs['uk'][0] + ' · Тести ПДР'
+    buttons = '<button type="button" data-l="uk">Українська</button><button type="button" data-l="en">English</button>'
     (R / page).mkdir(exist_ok=True)
-    (R / page / 'index.html').write_text(f'''<!DOCTYPE html>
-<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{t}</title><meta name="description" content="{t}">
-<style>{css}</style></head><body><main>
-<header><span class="brand">Тести ПДР</span><div class="langs"><button type="button" data-l="uk">Українська</button><button type="button" data-l="en">English</button></div></header>
-{secs}</main><script>{JS}</script></body></html>
-''')
+    (R / page / 'index.html').write_text(core.page(title=t, desc=t, lang='uk', canonical=f'/pdr/{page}/', body=secs,
+                                                   app=APP, lang_buttons=buttons, script=JS))
+    print('wrote pdr/' + page)

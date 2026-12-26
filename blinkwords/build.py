@@ -231,7 +231,8 @@ HX = {
    "Guess mode: the word comes first, the translation a little later",
    "Quick quizzes with spaced repetition for the words you saw on the widget",
    "8 languages in any pair: English, Ukrainian, German, Spanish, French, Polish, Italian, Portuguese",
-   "2,500+ hand-checked words, levels A1–C1, 31 topics: travel, IT, business, career and job interviews, food, health and more",
+   "2,800+ hand-checked words, levels A1–C1, 31 topics: travel, IT, business, career and job interviews, food, health and more",
+   "Exam word sets: НМТ English for Ukraine, IELTS / TOEFL and Goethe-Zertifikat A1–B1; several sets can be on at once",
    "Daily review reminder, natural pronunciation, 15 widget styles or your own photo",
    "Works offline. No account, no ads, no data collected"],
   "How it works", ["Pick the language you speak and the one you learn.", "Add the Blink Words widget to your Lock Screen.", "Every time you look at your phone, you see a new word. Tap “I know it” for words you already know."],
@@ -248,7 +249,8 @@ HX = {
    "Режим «вгадай»: спершу слово, переклад трохи пізніше",
    "Короткі тести з інтервальним повторенням для слів, які ви бачили на віджеті",
    "8 мов у будь-якій парі: англійська, українська, німецька, іспанська, французька, польська, італійська, португальська",
-   "Понад 2500 перевірених слів, рівні A1–C1, 31 тема: подорожі, IT, бізнес, кар'єра та співбесіди, їжа, здоров'я та інші",
+   "Понад 2800 перевірених слів, рівні A1–C1, 31 тема: подорожі, IT, бізнес, кар'єра та співбесіди, їжа, здоров'я та інші",
+   "Набори слів для іспитів: НМТ з англійської, IELTS / TOEFL і Goethe-Zertifikat A1–B1; можна вмикати кілька одночасно",
    "Щоденне нагадування, природна вимова, 15 стилів віджета або власне фото",
    "Працює офлайн. Без акаунта, реклами і збору даних"],
   "Як це працює", ["Оберіть мову, якою говорите, і мову, яку вчите.", "Додайте віджет Blink Words на екран блокування.", "Щоразу, коли дивитеся на телефон, бачите нове слово. Знайомі слова прибирайте кнопкою «знаю»."],
@@ -265,7 +267,8 @@ HX = {
    "Ratemodus: erst das Wort, die Übersetzung etwas später",
    "Kurze Quizze mit verteilter Wiederholung für Wörter aus dem Widget",
    "8 Sprachen in jeder Kombination: Englisch, Ukrainisch, Deutsch, Spanisch, Französisch, Polnisch, Italienisch, Portugiesisch",
-   "Über 2.500 geprüfte Wörter, Niveaus A1–C1, 31 Themen: Reisen, IT, Business, Karriere und Vorstellungsgespräch, Essen, Gesundheit und mehr",
+   "Über 2.800 geprüfte Wörter, Niveaus A1–C1, 31 Themen: Reisen, IT, Business, Karriere und Vorstellungsgespräch, Essen, Gesundheit und mehr",
+   "Wortschatz für Prüfungen: Goethe-Zertifikat A1–B1, IELTS / TOEFL und mehr; mehrere Sets gleichzeitig",
    "Tägliche Erinnerung, natürliche Aussprache, 15 Widget-Stile oder eigenes Foto",
    "Funktioniert offline. Kein Konto, keine Werbung, keine Datenerhebung"],
   "So funktioniert's", ["Wähle deine Sprache und die Sprache, die du lernst.", "Füge das Blink-Words-Widget zum Sperrbildschirm hinzu.", "Bei jedem Blick aufs Handy siehst du ein neues Wort. Bekannte Wörter blendest du mit „Kenne ich“ aus."],
@@ -282,7 +285,8 @@ HX = {
    "Modo adivinar: primero la palabra, la traducción un poco después",
    "Pruebas rápidas con repetición espaciada para las palabras del widget",
    "8 idiomas en cualquier combinación: inglés, ucraniano, alemán, español, francés, polaco, italiano, portugués",
-   "Más de 2500 palabras revisadas, niveles A1–C1, 31 temas: viajes, IT, negocios, carrera y entrevistas, comida, salud y más",
+   "Más de 2800 palabras revisadas, niveles A1–C1, 31 temas: viajes, IT, negocios, carrera y entrevistas, comida, salud y más",
+   "Listas de palabras para exámenes, por ejemplo IELTS / TOEFL; puedes activar varias a la vez",
    "Recordatorio diario, pronunciación natural, 15 estilos de widget o tu propia foto",
    "Funciona sin conexión. Sin cuenta, sin anuncios, sin recopilar datos"],
   "Cómo funciona", ["Elige tu idioma y el idioma que aprendes.", "Añade el widget de Blink Words a tu pantalla de bloqueo.", "Cada vez que miras el móvil, ves una palabra nueva. Oculta las que ya sabes con «me la sé»."],
@@ -299,7 +303,8 @@ HX = {
    "Mode devinette : d'abord le mot, la traduction un peu plus tard",
    "Quiz rapides avec répétition espacée pour les mots vus sur le widget",
    "8 langues dans toutes les combinaisons : anglais, ukrainien, allemand, espagnol, français, polonais, italien, portugais",
-   "Plus de 2 500 mots vérifiés, niveaux A1–C1, 31 thèmes : voyage, informatique, affaires, carrière et entretiens, cuisine, santé…",
+   "Plus de 2 800 mots vérifiés, niveaux A1–C1, 31 thèmes : voyage, informatique, affaires, carrière et entretiens, cuisine, santé…",
+   "Listes de mots pour les examens, par exemple IELTS / TOEFL ; plusieurs à la fois",
    "Rappel quotidien, prononciation naturelle, 15 styles de widget ou ta propre photo",
    "Fonctionne hors ligne. Sans compte, sans pub, sans collecte de données"],
   "Comment ça marche", ["Choisis ta langue et celle que tu apprends.", "Ajoute le widget Blink Words à ton écran verrouillé.", "À chaque coup d'œil, un nouveau mot. Masque ceux que tu connais avec « je connais »."],
@@ -316,7 +321,8 @@ HX = {
    "Tryb zgadywania: najpierw słowo, tłumaczenie trochę później",
    "Szybkie quizy z powtórkami w odstępach dla słów z widżetu",
    "8 języków w dowolnej parze: angielski, ukraiński, niemiecki, hiszpański, francuski, polski, włoski, portugalski",
-   "Ponad 2500 sprawdzonych słów, poziomy A1–C1, 31 tematów: podróże, IT, biznes, kariera i rozmowy o pracę, jedzenie, zdrowie i inne",
+   "Ponad 2800 sprawdzonych słów, poziomy A1–C1, 31 tematów: podróże, IT, biznes, kariera i rozmowy o pracę, jedzenie, zdrowie i inne",
+   "Zestawy słów do egzaminów, np. IELTS / TOEFL; kilka naraz",
    "Codzienne przypomnienie, naturalna wymowa, 15 stylów widżetu lub własne zdjęcie",
    "Działa offline. Bez konta, bez reklam, bez zbierania danych"],
   "Jak to działa", ["Wybierz swój język i język, którego się uczysz.", "Dodaj widżet Blink Words do ekranu blokady.", "Za każdym spojrzeniem na telefon widzisz nowe słowo. Znane słowa ukryj przyciskiem „znam”."],
@@ -333,7 +339,8 @@ HX = {
    "Modalità indovina: prima la parola, la traduzione poco dopo",
    "Quiz veloci con ripetizione dilazionata per le parole viste sul widget",
    "8 lingue in qualsiasi coppia: inglese, ucraino, tedesco, spagnolo, francese, polacco, italiano, portoghese",
-   "Oltre 2500 parole verificate, livelli A1–C1, 31 argomenti: viaggi, IT, affari, carriera e colloqui, cibo, salute e altro",
+   "Oltre 2800 parole verificate, livelli A1–C1, 31 argomenti: viaggi, IT, affari, carriera e colloqui, cibo, salute e altro",
+   "Liste di parole per gli esami, per esempio IELTS / TOEFL; più liste insieme",
    "Promemoria giornaliero, pronuncia naturale, 15 stili del widget o la tua foto",
    "Funziona offline. Nessun account, nessuna pubblicità, nessun dato raccolto"],
   "Come funziona", ["Scegli la tua lingua e quella che impari.", "Aggiungi il widget Blink Words alla schermata di blocco.", "Ogni volta che guardi il telefono vedi una parola nuova. Nascondi quelle che sai con «la so»."],
@@ -350,7 +357,8 @@ HX = {
    "Modo adivinhar: primeiro a palavra, a tradução um pouco depois",
    "Quizzes rápidos com repetição espaçada para as palavras do widget",
    "8 idiomas em qualquer par: inglês, ucraniano, alemão, espanhol, francês, polonês, italiano, português",
-   "Mais de 2.500 palavras revisadas, níveis A1–C1, 31 temas: viagem, TI, negócios, carreira e entrevistas, comida, saúde e mais",
+   "Mais de 2.800 palavras revisadas, níveis A1–C1, 31 temas: viagem, TI, negócios, carreira e entrevistas, comida, saúde e mais",
+   "Listas de palavras para provas, por exemplo IELTS / TOEFL; várias ao mesmo tempo",
    "Lembrete diário, pronúncia natural, 15 estilos de widget ou sua própria foto",
    "Funciona offline. Sem conta, sem anúncios, sem coleta de dados"],
   "Como funciona", ["Escolha o seu idioma e o idioma que você aprende.", "Adicione o widget do Blink Words à tela de bloqueio.", "Sempre que olhar o celular, verá uma palavra nova. Esconda as que já sabe com “já sei”."],
@@ -400,38 +408,60 @@ def home(code):
     b += f'<p><a href="privacy/">{n[1]}</a> · <a href="support/">{n[2]}</a></p>'
     return title, b
 
-LD = '<script type="application/ld+json">' + json.dumps({
-  "@context": "https://schema.org", "@type": "MobileApplication", "name": "Blink Words",
-  "operatingSystem": "iOS 17+", "applicationCategory": "EducationalApplication",
-  "description": "Lock Screen widget for learning vocabulary: a new word with IPA transcription and translation every time you look at your iPhone. 8 languages in any pair, 2,500+ words, levels A1-C1, 31 topics.",
-  "url": "https://weaaves.github.io/blinkwords/", "downloadUrl": APPSTORE,
-  "inLanguage": ["en", "uk", "de", "es", "fr", "pl", "it", "pt"],
-  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-  "author": {"@type": "Person", "name": "Artur Lisetskyi"}}, ensure_ascii=False) + '</script>'
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(ROOT), "studio"))
+import core
 
-def page(builder, depth, current):
-    prefix = "../" * depth
-    links = [prefix or "./", prefix + "privacy/", prefix + "support/"]
+APP = core.BY_SLUG["blinkwords"]
+SHOTS = {"en": ["The widget on the Lock Screen", "Guess mode", "Home Screen widget", "8 languages in any pair"],
+         "uk": ["Віджет на екрані блокування", "Режим «вгадай»", "Віджет на головному екрані", "8 мов у будь-якій парі"]}
+
+LANGW = {"en": "languages", "uk": "мов", "de": "Sprachen", "es": "idiomas", "fr": "langues", "pl": "języków", "it": "lingue", "pt": "idiomas"}
+
+def lang_url(code):
+    return "/blinkwords/" if code == "en" else f"/blinkwords/{code}/"
+
+def home_body(code):
+    title, text = H[code]
+    cta, ft, feats, ht, steps, pt, free, prem, qt, faq = HX[code]
+    e = html.escape
+    b = (f'<div class="hero"><img class="icon" src="/assets/apps/blinkwords/icon.png" alt="" width="112" height="112">'
+         f'<div><h1>Blink Words</h1><p class="sub">{e(title.split(" — ", 1)[1][:1].upper() + title.split(" — ", 1)[1][1:])}</p>'
+         f'<p class="meta">iPhone · iOS 17+ · 8 {LANGW[code]}</p>'
+         f'<a class="btn" href="{APPSTORE}">{core.APPLE_SVG}{e(cta)}</a></div></div>'
+         f'<p style="font-size:18px;margin-top:22px">{e(text)}</p>')
+    sl = "uk" if code == "uk" else "en"
+    b += '<div class="shots">' + "".join(
+        f'<img src="/assets/apps/blinkwords/{sl}-{i}.jpg" alt="{e(alt)}" width="210" loading="lazy">'
+        for i, alt in enumerate(SHOTS[sl], 1)) + "</div>"
+    b += f'<h2>{e(ft)}</h2><ul>' + "".join(f"<li>{e(x)}</li>" for x in feats) + "</ul>"
+    b += f'<h2>{e(ht)}</h2><ol>' + "".join(f"<li>{e(x)}</li>" for x in steps) + "</ol>"
+    b += f'<h2>{e(pt)}</h2><div class="card"><p>{e(free)}</p><p style="margin:0">{e(prem)}</p></div>'
+    b += f'<h2>{e(qt)}</h2>' + "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in faq)
+    gl = GUIDES.get(code, GUIDES["en"])
+    b += f'<h2>{e(GUIDES_T.get(code, "Guides"))}</h2><ul>' + "".join(f'<li><a href="/blinkwords/{s}/">{e(t)}</a></li>' for s, t in gl) + "</ul>"
+    n = NAV[code]
+    b += f'<div class="links"><a href="/blinkwords/privacy/">{n[1]}</a><a href="/blinkwords/support/">{n[2]}</a></div>'
+    return title, text, b
+
+def home_page(code):
+    title, text, body = home_body(code)
+    alts = [(c, lang_url(c)) for c, _ in LANGS]
+    ld = core.app_ld(APP, code, text, lang_url(code))
+    ld["inLanguage"] = [c for c, _ in LANGS]
+    return core.page(title=title, desc=text, lang=code, canonical=lang_url(code), body=body, app=APP,
+                     alternates=alts, ld=ld, lang_links=alts)
+
+def multi_page(builder, url):
+    """Privacy and support: one URL, all 8 languages, switched with buttons."""
     sections = []
     for code, _ in LANGS:
         title, body = builder(code)
-        nav = " ".join(
-            f'<a href="{href}"{" aria-current=page" if i == current else ""}>{html.escape(label)}</a>'
-            for i, (label, href) in enumerate(zip(NAV[code], links)))
-        sections.append(
-            f'<section lang="{code}" data-title="{html.escape(title)}"><nav>{nav}</nav>'
-            f'<h1>{html.escape(title)}</h1>{body}<footer>© 2026 Artur Lisetskyi</footer></section>')
+        sections.append(f'<section lang="{code}" data-title="{html.escape(title)} · Blink Words"><h1>{html.escape(title)}</h1>{body}</section>')
     buttons = "".join(f'<button type="button" data-l="{c}">{n}</button>' for c, n in LANGS)
-    first_title = builder("en")[0]
-    return f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(first_title)}</title><meta name="description" content="{html.escape(H["en"][1] if depth == 0 else first_title)}">
-<meta property="og:title" content="{html.escape(first_title)}"><meta property="og:description" content="{html.escape(H["en"][1])}">{LD if depth == 0 else ""}
-<style>{CSS}</style></head><body><main>
-<header><a class="brand" href="{prefix or './'}">Blink Words</a><div class="langs">{buttons}</div></header>
-{''.join(sections)}
-</main><script>{JS}</script></body></html>
-"""
+    t0 = builder("en")[0]
+    return core.page(title=f"{t0} · Blink Words", desc=f"Blink Words — {t0}", lang="en", canonical=url,
+                     body="".join(sections), app=APP, lang_buttons=buttons, script=JS)
 
 def write(rel, text):
     path = os.path.join(ROOT, rel)
@@ -439,6 +469,7 @@ def write(rel, text):
     open(path, "w", encoding="utf-8").write(text)
     print("wrote", rel, len(text.encode()))
 
-write("index.html", page(home, 0, 0))
-write("privacy/index.html", page(privacy, 1, 1))
-write("support/index.html", page(support, 1, 2))
+for code, _ in LANGS:
+    write(("" if code == "en" else code + "/") + "index.html", home_page(code))
+write("privacy/index.html", multi_page(privacy, "/blinkwords/privacy/"))
+write("support/index.html", multi_page(support, "/blinkwords/support/"))

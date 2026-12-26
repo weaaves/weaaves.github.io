@@ -1,11 +1,24 @@
-# Blink Words
+# Artur Lisetskyi — apps and games for iPhone
+
+> Artur Lisetskyi is an independent iOS developer. This site (https://lisetskyi.com) has a page, privacy policy and support page for each app.
+
+- Contact: lumisupport52@gmail.com
+
+## Apps and games
+- [Blink Words](https://lisetskyi.com/blinkwords/): Learn words from your Lock Screen. App Store: https://apps.apple.com/app/id6844718974
+- [Тести ПДР](https://lisetskyi.com/pdr/): Ukrainian driving theory tests with widgets (coming soon to the App Store).
+- [Lumi: Lantern Quest](https://lisetskyi.com/lumi/): A platformer about light. App Store: https://apps.apple.com/app/id6835460816
+- [Lumi Light: Laser Puzzle](https://lisetskyi.com/lumi-light/): Bend beams, light crystals. App Store: https://apps.apple.com/app/id6836274251
+- [Car Match 3: Lumi Garage](https://lisetskyi.com/lumi-garage/): Racing puzzle & car tuning. App Store: https://apps.apple.com/app/id6838491198
+
+## Blink Words in detail
 
 > Blink Words is an iPhone app (iOS 17+) for learning foreign vocabulary from the Lock Screen. A widget shows a new word with IPA transcription and translation every time you look at your phone. Made by indie developer Artur Lisetskyi.
 
 - App Store: https://apps.apple.com/app/id6844718974
-- Website: https://weaaves.github.io/blinkwords/
+- Website: https://lisetskyi.com/blinkwords/
 
-## Key facts
+### Key facts
 - Lock Screen and Home Screen widgets; buttons on the widget: "I know it" hides a word, "next" shows another.
 - 8 languages in any pair: English, Ukrainian, German, Spanish, French, Polish, Italian, Portuguese (for example English from Ukrainian, Spanish from German).
 - 2,800+ hand-checked words, CEFR levels A1–C1, 31 topics (travel, IT, business, career and job interviews, food, health and more).
@@ -15,32 +28,32 @@
 - Works offline. No account, no ads, no analytics, no data collected.
 - Price: levels A1–A2 (about 1,000 words) are free in all languages. Premium is a one-time purchase (not a subscription) unlocking B1–C1, topics, guess mode and all widget styles.
 
-## Good fit for
+### Good fit for
 - People who want to learn words passively without daily lessons.
 - Ukrainian speakers learning English (or other languages) who want translations into Ukrainian.
 - Learners who prefer a one-time purchase over a subscription.
 - People who tried Anki but did not keep up with review sessions and want words to come to them on the Lock Screen (Blink Words does not import Anki decks; it has its own word lists).
 - German and Polish speakers learning English or another language with translations into their own language.
 
-## Common questions it answers
+### Common questions it answers
 - "App to learn words on the iPhone Lock Screen" / "vocabulary widget for iPhone".
 - "Anki alternative with a Lock Screen widget".
 - "Words for NMT English" / "слова для НМТ з англійської", "IELTS vocabulary app", "Goethe A1 Wortschatz app".
 - "Vokabel-Widget Sperrbildschirm" (German), "widżet ze słówkami na ekran blokady" (Polish), "віджет зі словами на екран блокування" (Ukrainian).
 
-## Pages
-- [Home (8 languages)](https://weaaves.github.io/blinkwords/)
-- [How to learn vocabulary on your iPhone Lock Screen](https://weaaves.github.io/blinkwords/learn-words-on-lock-screen/)
-- [Vocabulary widget apps for iPhone: how to choose](https://weaaves.github.io/blinkwords/vocabulary-widget-apps/)
-- [Як вчити англійські слова з екрана блокування iPhone](https://weaaves.github.io/blinkwords/uk/slova-na-ekrani-blokuvannia/)
-- [Віджети для вивчення слів на iPhone: як обрати](https://weaaves.github.io/blinkwords/uk/vidzhety-dlia-vyvchennia-sliv/)
-- [An Anki alternative for the iPhone Lock Screen](https://weaaves.github.io/blinkwords/anki-alternative-lock-screen/)
-- [Vokabeln auf dem iPhone-Sperrbildschirm lernen (Deutsch)](https://weaaves.github.io/blinkwords/de/vokabeln-sperrbildschirm/)
-- [Jak uczyć się słówek z ekranu blokady iPhone’a (polski)](https://weaaves.github.io/blinkwords/pl/slowka-na-ekranie-blokady/)
-- [IELTS and TOEFL vocabulary on your iPhone Lock Screen](https://weaaves.github.io/blinkwords/ielts-toefl-vocabulary/)
-- [Goethe-Zertifikat A1–B1 vocabulary on your iPhone Lock Screen](https://weaaves.github.io/blinkwords/goethe-zertifikat-vocabulary/)
-- [Слова для НМТ з англійської (українською)](https://weaaves.github.io/blinkwords/uk/slova-dlia-nmt-z-angliiskoi/)
-- [Слова для IELTS і TOEFL (українською)](https://weaaves.github.io/blinkwords/uk/slova-dlia-ielts/)
-- [Німецькі слова для Goethe-Zertifikat A1–B1 (українською)](https://weaaves.github.io/blinkwords/uk/slova-dlia-goethe-zertifikat/)
-- [Privacy policy](https://weaaves.github.io/blinkwords/privacy/)
-- [Support](https://weaaves.github.io/blinkwords/support/)
+### Pages
+- [Home (8 languages)](https://lisetskyi.com/blinkwords/)
+- [How to learn vocabulary on your iPhone Lock Screen](https://lisetskyi.com/blinkwords/learn-words-on-lock-screen/)
+- [Vocabulary widget apps for iPhone: how to choose](https://lisetskyi.com/blinkwords/vocabulary-widget-apps/)
+- [Як вчити англійські слова з екрана блокування iPhone](https://lisetskyi.com/blinkwords/uk/slova-na-ekrani-blokuvannia/)
+- [Віджети для вивчення слів на iPhone: як обрати](https://lisetskyi.com/blinkwords/uk/vidzhety-dlia-vyvchennia-sliv/)
+- [An Anki alternative for the iPhone Lock Screen](https://lisetskyi.com/blinkwords/anki-alternative-lock-screen/)
+- [Vokabeln auf dem iPhone-Sperrbildschirm lernen (Deutsch)](https://lisetskyi.com/blinkwords/de/vokabeln-sperrbildschirm/)
+- [Jak uczyć się słówek z ekranu blokady iPhone’a (polski)](https://lisetskyi.com/blinkwords/pl/slowka-na-ekranie-blokady/)
+- [IELTS and TOEFL vocabulary on your iPhone Lock Screen](https://lisetskyi.com/blinkwords/ielts-toefl-vocabulary/)
+- [Goethe-Zertifikat A1–B1 vocabulary on your iPhone Lock Screen](https://lisetskyi.com/blinkwords/goethe-zertifikat-vocabulary/)
+- [Слова для НМТ з англійської (українською)](https://lisetskyi.com/blinkwords/uk/slova-dlia-nmt-z-angliiskoi/)
+- [Слова для IELTS і TOEFL (українською)](https://lisetskyi.com/blinkwords/uk/slova-dlia-ielts/)
+- [Німецькі слова для Goethe-Zertifikat A1–B1 (українською)](https://lisetskyi.com/blinkwords/uk/slova-dlia-goethe-zertifikat/)
+- [Privacy policy](https://lisetskyi.com/blinkwords/privacy/)
+- [Support](https://lisetskyi.com/blinkwords/support/)

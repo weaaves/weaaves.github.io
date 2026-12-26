@@ -178,7 +178,7 @@ SUPPORT = {
 <p>Check that you are signed in to iCloud with the same Apple Account and that iCloud is enabled for MotorProof (Settings → [your name] → iCloud). Sync can take a few minutes.</p>
 <h2>Backups</h2>
 <p>Settings → Backup lets you export everything to a file and restore it later.</p>
-<p>Privacy: see the <a href="../privacy/">Privacy Policy</a>.</p>
+<p>Privacy: see the <a href="/motorproof/privacy/">Privacy Policy</a>.</p>
 """),
 "uk": ("Підтримка MotorProof", f"""
 <div class="card">Пишіть на {mail()} — вкажіть модель iPhone, версію iOS, назву адаптера і, якщо можна, додайте скриншот. Зазвичай відповідаємо протягом кількох днів.</div>
@@ -200,7 +200,7 @@ SUPPORT = {
 <p>Перевірте, що на обох пристроях виконано вхід в iCloud з тим самим обліковим записом Apple і що iCloud увімкнено для MotorProof (Параметри → [ваше ім'я] → iCloud). Синхронізація може тривати кілька хвилин.</p>
 <h2>Резервні копії</h2>
 <p>Налаштування → Резервна копія: експорт усіх даних у файл і відновлення з нього.</p>
-<p>Конфіденційність: див. <a href="../privacy/">Політику конфіденційності</a>.</p>
+<p>Конфіденційність: див. <a href="/motorproof/privacy/">Політику конфіденційності</a>.</p>
 """),
 "pl": ("Wsparcie MotorProof", f"""
 <div class="card">Napisz na {mail()} — podaj model iPhone'a, wersję iOS, nazwę adaptera i, jeśli możesz, dołącz zrzut ekranu. Zwykle odpowiadamy w ciągu kilku dni.</div>
@@ -222,7 +222,7 @@ SUPPORT = {
 <p>Sprawdź, czy na obu urządzeniach jesteś zalogowany do iCloud tym samym kontem Apple i czy iCloud jest włączony dla MotorProof (Ustawienia → [Twoje imię] → iCloud). Synchronizacja może potrwać kilka minut.</p>
 <h2>Kopie zapasowe</h2>
 <p>Ustawienia → Kopia zapasowa: eksport wszystkich danych do pliku i przywracanie z niego.</p>
-<p>Prywatność: zobacz <a href="../privacy/">Politykę prywatności</a>.</p>
+<p>Prywatność: zobacz <a href="/motorproof/privacy/">Politykę prywatności</a>.</p>
 """),
 }
 
@@ -241,28 +241,27 @@ HOME = {
 """),
 }
 
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(ROOT), "studio"))
+import core
+APP = core.BY_SLUG["motorproof"]
+
 def page(content, depth, current):
-    prefix = "../" * depth
-    links = [prefix or "./", prefix + "privacy/", prefix + "support/"]
+    links = ["/motorproof/", "/motorproof/privacy/", "/motorproof/support/"]
     sections = []
     for code, _ in LANGS:
         title, body = content[code]
-        nav = " ".join(
+        body = body.replace('href="privacy/"', 'href="/motorproof/privacy/"').replace('href="support/"', 'href="/motorproof/support/"')
+        nav = " · ".join(
             f'<a href="{href}"{" aria-current=page" if i == current else ""}>{html.escape(label)}</a>'
             for i, (label, href) in enumerate(zip(NAV[code], links)))
         sections.append(
-            f'<section lang="{code}" data-title="{html.escape(title)}"><nav>{nav}</nav>'
-            f'<h1>{html.escape(title)}</h1>{body}<footer>{html.escape(FOOT[code])}<br>© 2026 Artur Lisetskyi</footer></section>')
+            f'<section lang="{code}" data-title="{html.escape(title)}"><p class="small">{nav}</p>'
+            f'<h1>{html.escape(title)}</h1>{body}<p class="small muted">{html.escape(FOOT[code])}</p></section>')
     buttons = "".join(f'<button type="button" data-l="{c}">{n}</button>' for c, n in LANGS)
     first_title = content["en"][0]
-    return f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(first_title)}</title><meta name="description" content="{html.escape(first_title)}">
-<style>{CSS}</style></head><body><main>
-<header><a class="brand" href="{prefix or './'}">MotorProof</a><div class="langs">{buttons}</div></header>
-{''.join(sections)}
-</main><script>{JS}</script></body></html>
-"""
+    return core.page(title=first_title, desc=first_title, lang="en", canonical=links[current], body="".join(sections),
+                     app=APP, lang_buttons=buttons, script=JS)
 
 def write(rel, text):
     path = os.path.join(ROOT, rel)

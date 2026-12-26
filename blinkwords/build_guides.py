@@ -4,7 +4,7 @@ import html, json, os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(ROOT)
-BASE = "https://weaaves.github.io/blinkwords/"
+BASE = "https://lisetskyi.com/blinkwords/"
 APPSTORE = "https://apps.apple.com/app/id6844718974"
 UPDATED = "2026-12-13"
 TODAY = "2026-12-23"
@@ -180,7 +180,7 @@ G.append(dict(
 ANKI_ROWS = [
  ["What it is", "Lock Screen vocabulary widget with built-in word lists", "Flashcard app with a spaced-repetition scheduler"],
  ["Where you learn", "On the Lock Screen and Home Screen, every time you look at the phone", "Mostly in review sessions inside the app"],
- ["Content", "2,500+ ready, checked words, levels A1–C1, 31 topics, 8 languages", "Your own cards or shared decks you download"],
+ ["Content", "2,800+ ready, checked words, levels A1–C1, 31 topics, 8 languages", "Your own cards or shared decks you download"],
  ["Setup", "Choose two languages and a level, add the widget", "Find or build a deck, adjust settings"],
  ["Pronunciation", "IPA transcription on the widget, audio via iOS", "Depends on the deck"],
  ["Price on iPhone", "A1–A2 free; Premium is a one-time purchase", "AnkiMobile is a paid app on iOS; Anki is free on desktop and Android (check current prices)"],
@@ -211,7 +211,7 @@ G.append(dict(
   ("cta", "Get Blink Words on the App Store"),
  ],
  faq=[("Is there an app like Anki that shows words on the iPhone Lock Screen?", "Yes. Blink Words shows a new word with IPA transcription and translation on the Lock Screen every time you look at your phone, with buttons to mark it as known or skip it. It also has short spaced-repetition quizzes inside the app."),
-      ("Can Blink Words import Anki decks?", "No. Blink Words comes with its own 2,500+ checked words in 8 languages (A1–C1) and does not import decks."),
+      ("Can Blink Words import Anki decks?", "No. Blink Words comes with its own 2,800+ checked words in 8 languages (A1–C1) and does not import decks."),
       ("Which languages does Blink Words support?", "English, Ukrainian, German, Spanish, French, Polish, Italian and Portuguese, in any pair."),
       ("Is it a subscription?", "No. Levels A1–A2 are free; Premium is a one-time purchase.")]))
 
@@ -281,6 +281,9 @@ G.append(dict(
 
 import sys
 sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(SITE, "studio"))
+import core
+APP = core.BY_SLUG["blinkwords"]
 import exam_pages
 exam_pages.add(G)
 
@@ -298,7 +301,7 @@ def render(g):
         elif k == "h2": body += f"<h2>{e(b[1])}</h2>"
         elif k in ("ul", "ol"): body += f"<{k}>" + "".join(f"<li>{x}</li>" for x in b[1]) + f"</{k}>"
         elif k == "card": body += f'<div class="card">{e(b[1])}</div>'
-        elif k == "cta": body += f'<p><a class="cta" href="{APPSTORE}">{e(b[1])}</a></p>'
+        elif k == "cta": body += f'<p><a class="btn" href="{APPSTORE}">{core.APPLE_SVG}{e(b[1])}</a></p>'
         elif k == "table":
             rows = cmp_rows(CMP_EN if lang == "en" else CMP_UK) if b[2] == "CMP" else b[2]
             body += "<table><tr>" + "".join(f"<th>{e(h)}</th>" for h in b[1]) + "</tr>" + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows) + "</table>"
@@ -307,28 +310,19 @@ def render(g):
     body += f"<h2>{L['q']}</h2>" + "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in g["faq"])
     more = [x for x in G if x["lang"] == lang and x["slug"] != slug]
     if more:
-        body += f"<h2>{L['more']}</h2><ul>" + "".join(f'<li><a href="{prefix}{x["slug"]}/">{e(x["title"])}</a></li>' for x in more) + "</ul>"
+        body += f"<h2>{L['more']}</h2><ul>" + "".join(f'<li><a href="/blinkwords/{x["slug"]}/">{e(x["title"])}</a></li>' for x in more) + "</ul>"
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["desc"],
            "inLanguage": lang, "dateModified": g.get("updated", UPDATED), "url": url,
            "author": {"@type": "Person", "name": "Artur Lisetskyi"},
            "about": {"@type": "MobileApplication", "name": "Blink Words", "operatingSystem": "iOS 17+", "url": BASE, "downloadUrl": APPSTORE}},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
               {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g["faq"]]}]
-    home_lbl = "Blink Words"
     upd = L["upd"] + ": " + L["dates"][g.get("updated", UPDATED)]
-    return f"""<!DOCTYPE html>
-<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(g["title"])} | Blink Words</title><meta name="description" content="{e(g["desc"])}">
-<link rel="canonical" href="{url}"><link rel="alternate" hreflang="{lang}" href="{url}">{"" if not alt else f'<link rel="alternate" hreflang="{alt[1]}" href="{BASE}{alt[0]}/">'}
-<meta property="og:type" content="article"><meta property="og:title" content="{e(g["title"])}"><meta property="og:description" content="{e(g["desc"])}"><meta property="og:url" content="{url}">
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-<style>{CSS}</style></head><body><main>
-<a class="brand" href="{prefix}">{home_lbl}</a>
-<h1>{e(g["title"])}</h1><p class="muted">{upd}</p>
-{body}
-<footer>© 2026 Artur Lisetskyi · <a href="{prefix}">Blink Words</a> · <a href="{prefix}support/">{L['support']}</a></footer>
-</main></body></html>
-"""
+    canon = "/blinkwords/" + slug + "/"
+    alts = [(lang, canon)] + ([(alt[1], "/blinkwords/" + alt[0] + "/")] if alt else [])
+    return core.page(title=f'{g["title"]} | Blink Words', desc=g["desc"], lang=lang, canonical=canon,
+                     body=f'<h1>{e(g["title"])}</h1><p class="muted small">{upd}</p>{body}', app=APP,
+                     alternates=alts, ld=ld, lang_links=alts)
 
 def write(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -386,10 +380,3 @@ LLMS = f"""# Blink Words
 - [Support]({BASE}support/)
 """
 write(os.path.join(ROOT, "llms.txt"), LLMS)
-write(os.path.join(SITE, "llms.txt"), LLMS)
-
-urls = [BASE, BASE + "privacy/", BASE + "support/"] + [BASE + g["slug"] + "/" for g in G]
-sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
-     "".join(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n"
-write(os.path.join(SITE, "sitemap.xml"), sm)
-write(os.path.join(SITE, "robots.txt"), "User-agent: *\nAllow: /\n\nSitemap: https://weaaves.github.io/sitemap.xml\n")
