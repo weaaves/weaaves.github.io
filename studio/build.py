@@ -10,33 +10,63 @@ import pages
 
 written = []  # (url, lang) for the sitemap
 
+ICONS = {
+    "phone": '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/>',
+    "eye": '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    "repeat": '<path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/>',
+    "mac": '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+}
+
 def studio_home(lang):
     L = lang
-    def cards(kind):
-        out = []
-        for a in APPS:
-            if a["kind"] != kind or a["status"] == "hidden":
-                continue
-            pill = f'<span class="pill">{e(t(L, "soon_short"))}</span>' if a["status"] == "soon" else ""
-            out.append(f'<a class="app" href="{app_url(a, L)}" style="--a:{a["accent"]}"><img src="/assets/apps/{a["slug"]}/icon.png" alt="" width="64" height="64" loading="lazy">'
-                       f'<div><b>{e(a["name"].get(L, a["name"]["en"]))}</b><span>{e(a["tag"].get(L, a["tag"]["en"]))}</span>{pill}</div></a>')
-        return '<div class="grid">' + "".join(out) + "</div>"
+    h = pages.HOME[L]
+    bw = BY_SLUG["blinkwords"]
+    mac = MAC_LIVE
+    stats = "".join(f"<div><b>{e(n)}</b><span>{e(w)}</span></div>" for n, w in h["stats"])
+    if mac:
+        art = (f'<img class="mac" src="/assets/apps/blinkwords/mac-window.webp" alt="{e(h["mac_alt"])}" width="450" height="745">'
+               f'<img class="bar" src="/assets/apps/blinkwords/mac-menubar{"-uk" if L == "uk" else ""}.webp" alt="{e(h["bar_alt"])}" width="378" height="263">')
+    else:
+        art = f'<img class="phone" src="/assets/apps/blinkwords/{L}-hero.webp" alt="{e(h["img_alt"])}" width="300" height="456">'
+    hero = (f'<section class="split"><div><p class="badge">{e(h["badge_mac" if mac else "badge"])}</p>'
+            f'<h1>{e(h["h1_mac" if mac else "h1"])}</h1><p class="lead">{e(h["lead_mac" if mac else "lead"])}</p>'
+            f'<div class="ctas"><a class="btn" href="{appstore_url(bw)}">{APPLE_SVG}{e(t(L, "appstore"))}</a>'
+            f'<a class="btn ghost" href="{app_url(bw, L)}">{e(h["more"])}</a></div>'
+            f'<div class="stats">{stats}</div></div><div class="art">{art}</div></section>')
+    feats = list(h["feats"]) + ([h["feat_mac"]] if mac else [])
+    hero += '<div class="feats">' + "".join(
+        f'<div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[i]}</svg><h3>{e(a)}</h3><p>{e(b)}</p></div>'
+        for i, a, b in feats) + "</div>"
+    cards = []
+    for a in APPS:
+        if a["slug"] == "blinkwords" or a["status"] == "hidden":
+            continue
+        pill = f'<span class="pill">{e(t(L, "soon_short"))}</span>' if a["status"] == "soon" else ""
+        cards.append(f'<a class="app" href="{app_url(a, L)}"><img src="/assets/apps/{a["slug"]}/icon.png" alt="" width="60" height="60" loading="lazy">'
+                     f'<div><b>{e(a["name"].get(L, a["name"]["en"]))}</b><span>{e(a["tag"].get(L, a["tag"]["en"]))}</span>{pill}</div></a>')
+    faq = list(h["faq"])
+    if mac:
+        faq.insert(2, h["faq_mac"])
     intro = pages.STUDIO[L]
-    body = (f'<div class="intro"><h1>{e(intro["h1"])}</h1><p>{e(intro["p"])}</p></div>'
-            f'<h2>{e(t(L, "apps"))}</h2>{cards("app")}'
-            f'<h2>{e(t(L, "games"))}</h2>{cards("game")}'
-            f'<h2>{e(intro["about_h"])}</h2><div class="card"><p>{e(intro["about"])}</p>'
+    body = (hero + f'<h2>{e(h["also"])}</h2><div class="grid">{"".join(cards)}</div>'
+            f'<h2>{e(h["faq_h"])}</h2><div class="faq">'
+            + "".join(f"<details{' open' if i == 0 else ''}><summary>{e(q)}</summary><p>{e(a)}</p></details>" for i, (q, a) in enumerate(faq))
+            + f'</div><h2>{e(intro["about_h"])}</h2><div class="card" style="max-width:820px"><p>{e(intro["about"])}</p>'
             f'<p class="small muted" style="margin:0">{e(t(L, "write"))} <a href="mailto:{EMAIL}">{EMAIL}</a></p></div>')
     alts = [("en", "/"), ("uk", "/uk/")]
-    ld = {"@context": "https://schema.org", "@type": "Person", "name": OWNER, "url": BASE + "/",
-          "email": EMAIL, "jobTitle": "Independent iOS developer",
-          "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "MobileApplication", "name": a["name"]["en"],
-                          "url": BASE + app_url(a, "en"), "operatingSystem": "iOS"}} for a in APPS if a["status"] == "live"]}
+    person = {"@type": "Person", "@id": BASE + "/#artur", "name": OWNER, "url": BASE + "/",
+              "email": EMAIL, "jobTitle": "Independent iOS developer",
+              "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "MobileApplication", "name": a["name"]["en"],
+                              "url": BASE + app_url(a, "en"), "operatingSystem": "iOS"}} for a in APPS if a["status"] == "live"]}
+    faqld = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q,
+             "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+    site = {"@type": "WebSite", "@id": BASE + "/#site", "url": BASE + "/", "name": OWNER, "inLanguage": L, "publisher": {"@id": BASE + "/#artur"}}
+    ld = {"@context": "https://schema.org", "@graph": [site, person, faqld]}
     url = home_url(L)
     written.append((url, L))
     return write(url.lstrip("/") + "index.html", page(
-        title=intro["title"], desc=intro["p"], lang=L, canonical=url, body=body, alternates=alts, ld=ld,
-        lang_links=alts))
+        title=intro["title"], desc=h["lead_mac" if mac else "lead"], lang=L, canonical=url, body=body, alternates=alts, ld=ld,
+        lang_links=alts, wide=True, og_image=f"/assets/apps/blinkwords/{L}-1.jpg"))
 
 def landing(slug, lang):
     a = BY_SLUG[slug]
