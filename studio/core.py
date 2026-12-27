@@ -37,6 +37,10 @@ APPS = [
      "name": {"en": "Car Match 3: Lumi Garage", "uk": "Машини 3 в ряд: Lumi Garage"},
      "tag": {"en": "Racing puzzle & car tuning", "uk": "Перегони, тюнінг і пазл"},
      "langs": ["en", "uk"], "privacy": "/lumi-site/lumi-garage/privacy/", "support": "/lumi-site/lumi-garage/support/"},
+    {"slug": "chinchon", "kind": "game", "status": "soon", "appstore": None, "accent": "#1e7a4c", "accent_dark": "#6fd39b",
+     "name": {"en": "Chinchón", "uk": "Chinchón", "es": "Chinchón"},
+     "tag": {"en": "The Spanish card game", "uk": "Карткова гра з іспанською колодою", "es": "El juego de cartas con baraja española"},
+     "langs": ["es", "en"], "privacy": "/chinchon/privacy/", "support": "/chinchon/support/"},
     {"slug": "motorproof", "kind": "app", "status": "hidden", "appstore": None, "accent": "#0e8f65", "accent_dark": "#5fd3a6",
      "name": {"en": "MotorProof", "uk": "MotorProof"},
      "tag": {"en": "Car service log & OBD2", "uk": "Журнал ТО та OBD2"},
@@ -60,7 +64,16 @@ T = {
            "write": "Питання, ідеї чи помилки — пишіть на", "all_apps": "Усі застосунки",
            "iphone": "iPhone", "free": "Безкоштовно", "lang_n": "мов", "lang_1": "мова"},
 }
+# Spanish UI strings for pages of Spanish-first apps (no Spanish studio home, so not in T).
+T_ES = {"home": "Inicio", "apps": "Apps", "games": "Juegos", "privacy": "Privacidad", "support": "Soporte",
+        "appstore": "Descargar en el App Store", "soon": "Muy pronto en el App Store", "soon_short": "Muy pronto",
+        "website": "Detalles", "contact": "Contacto", "made": "Apps y juegos para iPhone, hechos por un desarrollador independiente.",
+        "write": "Dudas, ideas o errores: escribe a", "all_apps": "Todas las apps",
+        "iphone": "iPhone", "free": "Gratis", "lang_n": "idiomas", "lang_1": "idioma"}
+
 def t(lang, key):
+    if lang == "es":
+        return T_ES.get(key, T["en"][key])
     return T.get(lang, T["en"])[key]
 
 LANG_NAMES = {"en": "English", "uk": "Українська", "de": "Deutsch", "es": "Español", "fr": "Français",

@@ -106,7 +106,7 @@ def main():
     for rel in out:
         print("wrote", rel)
     # per-app generators
-    for script in ("blinkwords/build.py", "blinkwords/build_guides.py", "pdr/build.py", "motorproof/build.py"):
+    for script in ("blinkwords/build.py", "blinkwords/build_guides.py", "pdr/build.py", "motorproof/build.py", "chinchon/build.py"):
         r = subprocess.run([sys.executable, os.path.join(ROOT, script)], cwd=ROOT, capture_output=True, text=True)
         if r.returncode:
             print(r.stdout, r.stderr)
