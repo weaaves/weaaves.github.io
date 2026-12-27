@@ -210,7 +210,9 @@ def head(title, desc, lang, canonical, alternates=None, ld=None, app=None, extra
     alt = ""
     if alternates:
         alt = "".join(f'<link rel="alternate" hreflang="{c}" href="{BASE}{h}">' for c, h in alternates)
-        alt += f'<link rel="alternate" hreflang="x-default" href="{BASE}{alternates[0][1]}">'
+        # x-default must be the same page in every language version of a group (English when it exists)
+        xd = next((h for c, h in alternates if c == "en"), alternates[0][1])
+        alt += f'<link rel="alternate" hreflang="x-default" href="{BASE}{xd}">'
     ldj = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' if ld else ""
     img = og_image or (f"/assets/apps/{app['slug']}/icon.png" if app else "/assets/apps/blinkwords/icon.png")
     return f"""<!DOCTYPE html>
