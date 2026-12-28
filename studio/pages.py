@@ -203,7 +203,7 @@ APP_PAGES["chinchon"] = {
          "desc": "Juega al Chinchón contra la máquina: 1 a 3 rivales, tres niveles, reglas a tu gusto (40 o 48 cartas, comodines o as de oros, cierre, 50–200 puntos). Sin anuncios en mitad de la mano.",
          "meta": "iPhone · Gratis · Español e inglés",
          "lead": "El Chinchón de siempre en tu iPhone. Liga tríos, cuartetos y escaleras, cierra con menos diez o haz chinchón y gana la partida al momento. Juega sin conexión contra uno, dos o tres rivales.",
-         "shots": "es", "shot_alts": ["Menú: rivales y dificultad", "La mesa con tu mano ordenada", "Resumen de la mano", "Ajustes de reglas"],
+         "shots": "es", "shot_alts": ["Menú: rivales y dificultad", "La mesa con tu mano ordenada", "Chinchón: siete cartas seguidas y partida ganada", "Ajustes de reglas"],
          "sections": [
            ("Las reglas que usas en casa", ["Baraja de 40 o 48 cartas",
                                             "Sin comodines, con 2 comodines o con el as de oros como comodín",
@@ -216,13 +216,13 @@ APP_PAGES["chinchon"] = {
                                 "La partida se guarda en cada jugada: si cierras la app, sigues donde estabas"]),
            ("Juego limpio", ["El reparto es aleatorio y la máquina no ve tus cartas ni el mazo",
                              "Tres niveles: Fácil, Normal y Difícil",
-                             "Los anuncios solo salen entre manos, nunca en mitad de una jugada"])],
+                             "Los anuncios solo salen entre manos; las pistas y deshacer se abren, si quieres, con un vídeo"])],
          "note": "Chinchón es gratis y contiene anuncios. Una compra única quita los anuncios y deja las pistas gratis."},
   "en": {"title": "Chinchón — the Spanish card game for iPhone",
          "desc": "Play Chinchón against the computer: 1 to 3 opponents, three levels, your house rules (40 or 48 cards, jokers or ace of coins, closing, 50–200 points). No ads in the middle of a hand.",
          "meta": "iPhone · Free · Spanish and English",
          "lead": "The classic Spanish rummy game on your iPhone. Make sets and runs, close with minus ten, or make a chinchón and win the game on the spot. Play offline against one, two or three opponents.",
-         "shots": "en", "shot_alts": ["Menu: opponents and difficulty", "The table with your hand sorted", "Hand summary", "Rule settings"],
+         "shots": "en", "shot_alts": ["Menu: opponents and difficulty", "The table with your hand sorted", "A chinchón: seven cards in a row win the game", "Rule settings"],
          "sections": [
            ("Your house rules", ["40 or 48-card Spanish deck",
                                  "No jokers, 2 jokers, or the ace of coins as a wild card",
@@ -235,6 +235,6 @@ APP_PAGES["chinchon"] = {
                              "The game saves after every move, so you continue where you left off"]),
            ("Fair play", ["Shuffling is random and the computer never sees your cards or the deck",
                           "Three levels: Easy, Normal and Hard",
-                          "Ads appear only between hands, never in the middle of a move"])],
+                          "Ads appear only between hands; hints and undo open with an optional video"])],
          "note": "Chinchón is free and contains ads. A one-time purchase removes them and makes hints free."},
 }
