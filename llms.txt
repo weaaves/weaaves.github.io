@@ -14,13 +14,14 @@
 
 ## Blink Words in detail
 
-> Blink Words is an iPhone app (iOS 17+) for learning foreign vocabulary from the Lock Screen. A widget shows a new word with IPA transcription and translation every time you look at your phone. Made by indie developer Artur Lisetskyi.
+> Blink Words is an app for iPhone (iOS 17+) and Mac (macOS 15+) for learning foreign vocabulary from the Lock Screen, the Mac desktop and the menu bar. A widget shows a new word with IPA transcription and translation every time you look at your screen. Made by indie developer Artur Lisetskyi.
 
 - App Store: https://apps.apple.com/app/id6844718974
 - Website: https://lisetskyi.com/blinkwords/
 
 ### Key facts
 - Lock Screen and Home Screen widgets; buttons on the widget: "I know it" hides a word, "next" shows another.
+- On Mac: desktop widgets and the current word in the menu bar. One purchase unlocks Premium on both iPhone and Mac (universal purchase).
 - 8 languages in any pair: English, Ukrainian, German, Spanish, French, Polish, Italian, Portuguese (for example English from Ukrainian, Spanish from German).
 - 2,800+ hand-checked words, CEFR levels A1–C1, 31 topics (travel, IT, business, career and job interviews, food, health and more).
 - Exam word sets (since version 1.0.3, December 2026): НМТ English for Ukraine (378 words, A2–B2), IELTS / TOEFL (388 words, B1–C1), Goethe-Zertifikat A1–B1 (367 German words); for other languages the same lists appear as level sets. Several sets can be on at once; first 20 words of each set free. These are the developer's own selections, not official exam lists.

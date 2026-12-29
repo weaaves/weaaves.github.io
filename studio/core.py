@@ -10,7 +10,7 @@ EMAIL = "lumisupport52@gmail.com"
 OWNER = "Artur Lisetskyi"
 YEAR = "2026"
 # Blink Words for Mac: set True once the Mac version is live in the App Store
-MAC_LIVE = False
+MAC_LIVE = True
 e = html.escape
 
 # ---------------------------------------------------------------- apps registry
@@ -255,4 +255,6 @@ def app_ld(app, lang, desc, url):
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
     if app.get("appstore") and app["status"] == "live":
         ld["downloadUrl"] = appstore_url(app)
+    if app["slug"] == "blinkwords" and MAC_LIVE:
+        ld["operatingSystem"] = "iOS 17+, macOS 15+"
     return ld
