@@ -397,6 +397,7 @@ HX = {
 
 GUIDES = {
  "en": [("learn-words-on-lock-screen", "How to learn vocabulary on your iPhone Lock Screen"),
+        ("learn-words-on-mac-desktop", "How to learn vocabulary on your Mac desktop and menu bar"),
         ("ielts-toefl-vocabulary", "IELTS and TOEFL vocabulary on your iPhone Lock Screen"),
         ("goethe-zertifikat-vocabulary", "Goethe-Zertifikat A1–B1 vocabulary on your iPhone Lock Screen"),
         ("vocabulary-widget-apps", "Vocabulary widget apps for iPhone: how to choose"),
@@ -412,7 +413,8 @@ GUIDES = {
         ("uk/slova-dlia-ielts", "Слова для IELTS і TOEFL"),
         ("uk/slova-dlia-goethe-zertifikat", "Німецькі слова для Goethe-Zertifikat A1–B1"),
         ("uk/slova-na-ekrani-blokuvannia", "Як вчити англійські слова з екрана блокування iPhone"),
-        ("uk/vidzhety-dlia-vyvchennia-sliv", "Віджети для вивчення слів на iPhone: як обрати")],
+        ("uk/vidzhety-dlia-vyvchennia-sliv", "Віджети для вивчення слів на iPhone: як обрати"),
+        ("uk/slova-na-robochomu-stoli-mac", "Як вчити слова на робочому столі й у рядку меню Mac")],
 }
 GUIDES_T = {"en": "Guides", "uk": "Інструкції", "de": "Anleitungen", "es": "Guías (en inglés)",
             "fr": "Guides (en anglais)", "pl": "Poradniki", "it": "Guide (in inglese)", "pt": "Guias (em inglês)"}

@@ -29,9 +29,9 @@ def e(s): return html.escape(s)
 
 LBL = {
  "en": dict(q="Questions", more="More guides", upd="Updated", support="Support",
-            dates={"2026-12-13": "13 December 2026", "2026-12-21": "21 December 2026", "2026-12-23": "23 December 2026"}),
+            dates={"2026-12-13": "13 December 2026", "2026-12-21": "21 December 2026", "2026-12-23": "23 December 2026", "2026-12-30": "30 December 2026"}),
  "uk": dict(q="Питання", more="Ще інструкції", upd="Оновлено", support="Підтримка",
-            dates={"2026-12-13": "13 грудня 2026", "2026-12-21": "21 грудня 2026", "2026-12-23": "23 грудня 2026"}),
+            dates={"2026-12-13": "13 грудня 2026", "2026-12-21": "21 грудня 2026", "2026-12-23": "23 грудня 2026", "2026-12-30": "30 грудня 2026"}),
  "de": dict(q="Fragen", more="Weitere Anleitungen", upd="Aktualisiert", support="Support",
             dates={"2026-12-21": "21. Dezember 2026"}),
  "pl": dict(q="Pytania", more="Więcej poradników", upd="Zaktualizowano", support="Pomoc",
@@ -283,6 +283,73 @@ import sys
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(SITE, "studio"))
 import core
+
+G.append(dict(
+ slug="learn-words-on-mac-desktop", lang="en", alt=("uk/slova-na-robochomu-stoli-mac","uk"), updated="2026-12-30",
+ title="How to learn vocabulary on your Mac desktop and menu bar",
+ desc="Learn foreign words while you work on a Mac: a vocabulary widget on the desktop and the current word in the menu bar. Setup on macOS 15, settings and tips.",
+ blocks=[
+  ("p", "On a Mac you look at the desktop and the menu bar all day: between windows, while a file copies, when you check the time. A vocabulary widget turns those moments into short encounters with a foreign word, the same idea as learning from the iPhone Lock Screen, but at your desk."),
+  ("p", "This guide uses Blink Words, which we make. It runs on iPhone and Mac; on Mac it shows words in desktop widgets and in the menu bar."),
+  ("h2", "What you need"),
+  ("ul", ["A Mac with macOS 15 (Sequoia) or later.",
+          "Blink Words from the App Store. It is one app for iPhone and Mac, so if you already bought Premium on iPhone, use “Restore purchase” on the Mac with the same Apple Account."]),
+  ("h2", "Step by step"),
+  ("ol", ["Open Blink Words and choose two languages: the one you speak and the one you learn (any pair of 8: English, Ukrainian, German, Spanish, French, Polish, Italian, Portuguese).",
+          "Pick a level, A1 to C1. Starting a little below your real level keeps the habit easy.",
+          "Add the desktop widget: Control-click the desktop, choose Edit Widgets, find Blink Words and drag a small or medium widget onto the desktop.",
+          "Look at the menu bar: the current word appears there. Click it to open a panel with the word, its translation and buttons. In the panel you can also show the translation right in the menu bar, or hide the word from the menu bar.",
+          "Use the buttons on the widget: “Show” reveals the translation in guess mode, “Know” hides a word you already know.",
+          "Once a day, take a short review in the app window. A quick quiz on the words you saw is what makes them stick."]),
+  ("h2", "Tips for learning at the computer"),
+  ("ul", ["Keep the translation out of the menu bar at first: see the word, try to recall it, then click to check.",
+          "Put the widget where your eyes land often, for example next to the Dock or in a corner you use for files.",
+          "Pick topics that match your work: IT, business, career and job interviews.",
+          "Set pause hours for the evening if you do not want words outside work time."]),
+  ("h2", "Good to know"),
+  ("ul", ["macOS decides exactly when desktop widgets refresh; the menu bar word follows the same schedule and updates every half a minute.",
+          "Words and settings are stored on each device separately; they are not synced between iPhone and Mac.",
+          "Everything works offline. No account, no ads, no data collected."]),
+  ("cta", "Get Blink Words on the App Store"),
+ ],
+ faq=[("Is there a vocabulary widget for the Mac desktop?", "Yes. Blink Words has small and medium desktop widgets for macOS 15 or later that show a new word with transcription and translation, with buttons to reveal the translation or hide a known word."),
+      ("Can I see a foreign word in the Mac menu bar?", "Yes. Blink Words shows the current word in the menu bar; clicking it opens a panel with the translation. You can also show the translation in the menu bar itself."),
+      ("Do I have to pay again for the Mac version?", "No. Blink Words is one app for iPhone and Mac. Premium is a one-time purchase that works on both with the same Apple Account."),
+      ("Which languages does it support?", "English, Ukrainian, German, Spanish, French, Polish, Italian and Portuguese, in any pair, levels A1–C1.")]))
+
+G.append(dict(
+ slug="uk/slova-na-robochomu-stoli-mac", lang="uk", alt=("learn-words-on-mac-desktop","en"), updated="2026-12-30",
+ title="Як вчити іноземні слова на робочому столі й у рядку меню Mac",
+ desc="Вчіть іноземні слова, поки працюєте на Mac: віджет зі словами на робочому столі й поточне слово в рядку меню. Налаштування на macOS 15 і поради.",
+ blocks=[
+  ("p", "На Mac ми цілий день бачимо робочий стіл і рядок меню: між вікнами, поки копіюється файл, коли дивимося на годинник. Віджет зі словами перетворює ці моменти на короткі зустрічі з іноземним словом. Ідея та сама, що й з екраном блокування iPhone, тільки за робочим столом."),
+  ("p", "У цій інструкції приклад на Blink Words, який робимо ми. Він працює на iPhone і Mac; на Mac показує слова у віджетах на робочому столі й у рядку меню."),
+  ("h2", "Що потрібно"),
+  ("ul", ["Mac з macOS 15 (Sequoia) або новішою.",
+          "Blink Words з App Store. Це один застосунок для iPhone і Mac, тож якщо ви вже купили Premium на iPhone, на Mac натисніть «Відновити покупку» з тим самим Apple Account."]),
+  ("h2", "Крок за кроком"),
+  ("ol", ["Відкрийте Blink Words і оберіть дві мови: якою говорите і яку вчите (будь-яка пара з 8: англійська, українська, німецька, іспанська, французька, польська, італійська, португальська).",
+          "Оберіть рівень від A1 до C1. Якщо почати трохи нижче за свій рівень, звичка тримається легше.",
+          "Додайте віджет: клацніть по робочому столу з Control, оберіть «Редагувати віджети», знайдіть Blink Words і перетягніть малий або середній віджет на робочий стіл.",
+          "Гляньте на рядок меню: там з'явиться поточне слово. Клацніть по ньому, щоб відкрити панель зі словом, перекладом і кнопками. У панелі можна також показувати переклад просто в рядку меню або прибрати слово з рядка меню.",
+          "Користуйтеся кнопками на віджеті: «Показати» відкриває переклад у режимі «вгадай», «Знаю» прибирає слово, яке ви вже знаєте.",
+          "Раз на день пройдіть коротке повторення у вікні застосунку. Швидкий тест на побачені слова допомагає їх запам'ятати."]),
+  ("h2", "Поради для навчання за комп'ютером"),
+  ("ul", ["Спершу не показуйте переклад у рядку меню: побачили слово, спробували згадати, клацнули й перевірили.",
+          "Поставте віджет туди, куди часто падає погляд, наприклад біля Dock або в кутку, де лежать файли.",
+          "Обирайте теми під свою роботу: IT, бізнес, кар'єра та співбесіди.",
+          "Налаштуйте години паузи на вечір, якщо не хочете бачити слова після роботи."]),
+  ("h2", "Варто знати"),
+  ("ul", ["Коли саме оновлюються віджети на робочому столі, вирішує macOS; слово в рядку меню йде за тим самим розкладом і оновлюється кожні пів хвилини.",
+          "Слова й налаштування зберігаються на кожному пристрої окремо, між iPhone і Mac вони не синхронізуються.",
+          "Усе працює офлайн. Без акаунта, реклами і збору даних."]),
+  ("cta", "Завантажити Blink Words в App Store"),
+ ],
+ faq=[("Чи є віджет зі словами для робочого столу Mac?", "Так. У Blink Words є малий і середній віджети для робочого столу на macOS 15 або новішій: нове слово з транскрипцією й перекладом і кнопки, щоб відкрити переклад або прибрати знайоме слово."),
+      ("Чи можна бачити іноземне слово в рядку меню Mac?", "Так. Blink Words показує поточне слово в рядку меню, а клік по ньому відкриває панель з перекладом. Переклад можна показувати й просто в рядку меню."),
+      ("Чи треба платити ще раз за версію для Mac?", "Ні. Blink Words — один застосунок для iPhone і Mac. Premium — разова покупка, яка працює на обох пристроях з тим самим Apple Account."),
+      ("Які мови підтримуються?", "Англійська, українська, німецька, іспанська, французька, польська, італійська й португальська в будь-якій парі, рівні A1–C1.")]))
+
 APP = core.BY_SLUG["blinkwords"]
 import exam_pages
 exam_pages.add(G)
@@ -314,7 +381,7 @@ def render(g):
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["desc"],
            "inLanguage": lang, "dateModified": g.get("updated", UPDATED), "url": url,
            "author": {"@type": "Person", "name": "Artur Lisetskyi"},
-           "about": {"@type": "MobileApplication", "name": "Blink Words", "operatingSystem": "iOS 17+", "url": BASE, "downloadUrl": APPSTORE}},
+           "about": {"@type": "MobileApplication", "name": "Blink Words", "operatingSystem": "iOS 17+, macOS 15+", "url": BASE, "downloadUrl": APPSTORE}},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
               {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g["faq"]]}]
     upd = L["upd"] + ": " + L["dates"][g.get("updated", UPDATED)]
@@ -360,6 +427,7 @@ LLMS = f"""# Blink Words
 ## Common questions it answers
 - "App to learn words on the iPhone Lock Screen" / "vocabulary widget for iPhone".
 - "Anki alternative with a Lock Screen widget".
+- "Vocabulary widget for Mac desktop" / "learn words in the Mac menu bar" / "віджет зі словами для Mac".
 - "Words for NMT English" / "слова для НМТ з англійської", "IELTS vocabulary app", "Goethe A1 Wortschatz app".
 - "Vokabel-Widget Sperrbildschirm" (German), "widżet ze słówkami na ekran blokady" (Polish), "віджет зі словами на екран блокування" (Ukrainian).
 
@@ -367,6 +435,8 @@ LLMS = f"""# Blink Words
 - [Home (8 languages)]({BASE})
 - [How to learn vocabulary on your iPhone Lock Screen]({BASE}learn-words-on-lock-screen/)
 - [Vocabulary widget apps for iPhone: how to choose]({BASE}vocabulary-widget-apps/)
+- [How to learn vocabulary on your Mac desktop and menu bar]({BASE}learn-words-on-mac-desktop/)
+- [Як вчити іноземні слова на робочому столі й у рядку меню Mac]({BASE}uk/slova-na-robochomu-stoli-mac/)
 - [Як вчити англійські слова з екрана блокування iPhone]({BASE}uk/slova-na-ekrani-blokuvannia/)
 - [Віджети для вивчення слів на iPhone: як обрати]({BASE}uk/vidzhety-dlia-vyvchennia-sliv/)
 - [An Anki alternative for the iPhone Lock Screen]({BASE}anki-alternative-lock-screen/)

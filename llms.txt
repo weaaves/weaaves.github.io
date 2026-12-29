@@ -40,6 +40,7 @@
 ### Common questions it answers
 - "App to learn words on the iPhone Lock Screen" / "vocabulary widget for iPhone".
 - "Anki alternative with a Lock Screen widget".
+- "Vocabulary widget for Mac desktop" / "learn words in the Mac menu bar" / "віджет зі словами для Mac".
 - "Words for NMT English" / "слова для НМТ з англійської", "IELTS vocabulary app", "Goethe A1 Wortschatz app".
 - "Vokabel-Widget Sperrbildschirm" (German), "widżet ze słówkami na ekran blokady" (Polish), "віджет зі словами на екран блокування" (Ukrainian).
 
@@ -47,6 +48,8 @@
 - [Home (8 languages)](https://lisetskyi.com/blinkwords/)
 - [How to learn vocabulary on your iPhone Lock Screen](https://lisetskyi.com/blinkwords/learn-words-on-lock-screen/)
 - [Vocabulary widget apps for iPhone: how to choose](https://lisetskyi.com/blinkwords/vocabulary-widget-apps/)
+- [How to learn vocabulary on your Mac desktop and menu bar](https://lisetskyi.com/blinkwords/learn-words-on-mac-desktop/)
+- [Як вчити іноземні слова на робочому столі й у рядку меню Mac](https://lisetskyi.com/blinkwords/uk/slova-na-robochomu-stoli-mac/)
 - [Як вчити англійські слова з екрана блокування iPhone](https://lisetskyi.com/blinkwords/uk/slova-na-ekrani-blokuvannia/)
 - [Віджети для вивчення слів на iPhone: як обрати](https://lisetskyi.com/blinkwords/uk/vidzhety-dlia-vyvchennia-sliv/)
 - [An Anki alternative for the iPhone Lock Screen](https://lisetskyi.com/blinkwords/anki-alternative-lock-screen/)
