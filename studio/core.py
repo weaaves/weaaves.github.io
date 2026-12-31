@@ -21,7 +21,7 @@ APPS = [
      "tag": {"en": "Learn words from your Lock Screen", "uk": "Слова на екрані блокування"},
      "langs": ["en", "uk", "de", "es", "fr", "pl", "it", "pt"],
      "privacy": "/blinkwords/privacy/", "support": "/blinkwords/support/"},
-    {"slug": "pdr", "kind": "app", "status": "soon", "appstore": "6851882053", "accent": "#1f56a8", "accent_dark": "#8db8f5",
+    {"slug": "pdr", "kind": "app", "status": "live", "appstore": "6851882053", "accent": "#1f56a8", "accent_dark": "#8db8f5",
      "name": {"en": "Тести ПДР", "uk": "Тести ПДР"},
      "tag": {"en": "Ukrainian driving theory tests with widgets", "uk": "Підготовка до теоретичного іспиту з водіння"},
      "langs": ["uk"], "privacy": "/pdr/privacy/", "support": "/pdr/support/"},

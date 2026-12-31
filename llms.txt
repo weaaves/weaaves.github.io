@@ -6,7 +6,7 @@
 
 ## Apps and games
 - [Blink Words](https://lisetskyi.com/blinkwords/): Learn words from your Lock Screen. App Store: https://apps.apple.com/app/id6844718974
-- [Тести ПДР](https://lisetskyi.com/pdr/): Ukrainian driving theory tests with widgets (coming soon to the App Store).
+- [Тести ПДР](https://lisetskyi.com/pdr/): Ukrainian driving theory tests with widgets. App Store: https://apps.apple.com/app/id6851882053
 - [Lumi: Lantern Quest](https://lisetskyi.com/lumi/): A platformer about light. App Store: https://apps.apple.com/app/id6835460816
 - [Lumi Light: Laser Puzzle](https://lisetskyi.com/lumi-light/): Bend beams, light crystals. App Store: https://apps.apple.com/app/id6836274251
 - [Car Match 3: Lumi Garage](https://lisetskyi.com/lumi-garage/): Racing puzzle & car tuning. App Store: https://apps.apple.com/app/id6838491198
