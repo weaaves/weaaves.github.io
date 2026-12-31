@@ -205,7 +205,7 @@ HOME = {
 APP_PAGES["chinchon"] = {
   "es": {"title": "Chinchón — juego de cartas con baraja española para iPhone",
          "desc": "Juega al Chinchón contra la máquina: 1 a 3 rivales, tres niveles, reglas a tu gusto (40 o 48 cartas, comodines o as de oros, cierre, 50–200 puntos). Sin anuncios en mitad de la mano.",
-         "meta": "iPhone · Gratis · Español e inglés",
+         "meta": "iPhone y iPad · Gratis · Español e inglés",
          "lead": "El Chinchón de siempre en tu iPhone. Liga tríos, cuartetos y escaleras, cierra con menos diez o haz chinchón y gana la partida al momento. Juega sin conexión contra uno, dos o tres rivales.",
          "shots": "es", "shot_alts": ["Menú: rivales y dificultad", "La mesa con tu mano ordenada", "Chinchón: siete cartas seguidas y partida ganada", "Ajustes de reglas"],
          "sections": [
@@ -221,10 +221,19 @@ APP_PAGES["chinchon"] = {
            ("Juego limpio", ["El reparto es aleatorio y la máquina no ve tus cartas ni el mazo",
                              "Tres niveles: Fácil, Normal y Difícil",
                              "Los anuncios solo salen entre manos; las pistas y deshacer se abren, si quieres, con un vídeo"])],
+         "faq_h": "Preguntas frecuentes", "faq": [
+           ("¿Se puede jugar al chinchón sin internet?", "Sí. La partida contra la máquina funciona sin conexión. Internet solo hace falta para los anuncios y la compra."),
+           ("¿Es gratis?", "Sí, con anuncios entre manos. Una compra única opcional los quita y deja las pistas gratis."),
+           ("¿Hay que crear una cuenta?", "No. El juego no tiene cuentas de usuario."),
+           ("¿Se puede jugar en línea o con amigos?", "Todavía no. Juegas contra uno, dos o tres rivales de la máquina."),
+           ("¿Funciona en el iPad?", "Sí, en iPhone y en iPad. No hay versión para Android.")],
+         "guides_h": "Aprende y juega", "guides": [
+           ("/chinchon/reglas-del-chinchon/", "Reglas del chinchón: cómo se juega, cómo se cierra y cómo se cuentan los puntos"),
+           ("/chinchon/jugar-sin-internet/", "Jugar al chinchón sin internet en el iPhone")],
          "note": "Chinchón es gratis y contiene anuncios. Una compra única quita los anuncios y deja las pistas gratis."},
   "en": {"title": "Chinchón — the Spanish card game for iPhone",
          "desc": "Play Chinchón against the computer: 1 to 3 opponents, three levels, your house rules (40 or 48 cards, jokers or ace of coins, closing, 50–200 points). No ads in the middle of a hand.",
-         "meta": "iPhone · Free · Spanish and English",
+         "meta": "iPhone and iPad · Free · Spanish and English",
          "lead": "The classic Spanish rummy game on your iPhone. Make sets and runs, close with minus ten, or make a chinchón and win the game on the spot. Play offline against one, two or three opponents.",
          "shots": "en", "shot_alts": ["Menu: opponents and difficulty", "The table with your hand sorted", "A chinchón: seven cards in a row win the game", "Rule settings"],
          "sections": [
@@ -240,5 +249,13 @@ APP_PAGES["chinchon"] = {
            ("Fair play", ["Shuffling is random and the computer never sees your cards or the deck",
                           "Three levels: Easy, Normal and Hard",
                           "Ads appear only between hands; hints and undo open with an optional video"])],
+         "faq_h": "Common questions", "faq": [
+           ("Can I play Chinchón offline?", "Yes. Games against the computer work without a connection. The internet is only needed for ads and the purchase."),
+           ("Is it free?", "Yes, with ads between hands. An optional one-time purchase removes them and makes hints free."),
+           ("Do I need an account?", "No. The game has no user accounts."),
+           ("Can I play online or with friends?", "Not yet. You play against one, two or three computer opponents."),
+           ("Does it work on iPad?", "Yes, on iPhone and iPad. There is no Android version.")],
+         "guides_h": "Learn the game", "guides": [
+           ("/chinchon/en/how-to-play-chinchon/", "How to play Chinchón: rules, closing and scoring")],
          "note": "Chinchón is free and contains ads. A one-time purchase removes them and makes hints free."},
 }

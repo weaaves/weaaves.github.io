@@ -39,7 +39,7 @@ def build(_written=None):
       f"- [Теоретичний іспит з ПДР у 2027 році]({BASE}/pdr/teoretychnyi-ispyt-2027/)",
       f"- [Сигнали регулювальника]({BASE}/pdr/syhnaly-rehuliuvalnyka/)",
       f"- [Як вчити ПДР на екрані блокування iPhone]({BASE}/pdr/vchyty-pdr-na-ekrani-blokuvannia/)"]
-    lines.append("")
+    lines += ["", open(os.path.join(ROOT, "chinchon", "llms.txt"), encoding="utf-8").read().strip(), ""]
     bw = open(os.path.join(ROOT, "blinkwords", "llms.txt"), encoding="utf-8").read().strip()
     bw = re.sub(r"^# Blink Words", "## Blink Words in detail", bw, flags=re.M)
     bw = re.sub(r"^## ", "### ", bw, flags=re.M).replace("### Blink Words in detail", "## Blink Words in detail")

@@ -86,6 +86,8 @@ def landing(slug, lang):
             for i, alt in enumerate(c["shot_alts"], 1)) + "</div>"
     for h, items in c["sections"]:
         body += f'<h2>{e(h)}</h2><ul>' + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul>"
+    if c.get("faq"):
+        body += f'<h2>{e(c["faq_h"])}</h2>' + "".join(f"<h3>{e(q)}</h3><p>{e(x)}</p>" for q, x in c["faq"])
     if c.get("guides"):
         body += f'<h2>{e(c["guides_h"])}</h2><ul>' + "".join(f'<li><a href="{u}">{e(x)}</a></li>' for u, x in c["guides"]) + "</ul>"
     if c.get("note"):
@@ -96,9 +98,13 @@ def landing(slug, lang):
     url = app_url(a, L)
     alts = [(x, app_url(a, x)) for x in a["langs"] if x in pages.APP_PAGES[slug]]
     written.append((url, L))
+    ld = app_ld(a, L, c["desc"], url)
+    if c.get("faq"):
+        ld = [ld, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+              {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": x}} for q, x in c["faq"]]}]
     return write(url.lstrip("/") + "index.html", page(
         title=c["title"], desc=c["desc"], lang=L, canonical=url, body=body, app=a, alternates=alts,
-        ld=app_ld(a, L, c["desc"], url), lang_links=alts))
+        ld=ld, lang_links=alts))
 
 def main():
     out = [studio_home("en"), studio_home("uk")]
@@ -108,7 +114,7 @@ def main():
     for rel in out:
         print("wrote", rel)
     # per-app generators
-    for script in ("blinkwords/build.py", "blinkwords/build_guides.py", "pdr/build.py", "pdr/build_guides.py", "motorproof/build.py", "chinchon/build.py"):
+    for script in ("blinkwords/build.py", "blinkwords/build_guides.py", "pdr/build.py", "pdr/build_guides.py", "motorproof/build.py", "chinchon/build.py", "chinchon/build_guides.py"):
         r = subprocess.run([sys.executable, os.path.join(ROOT, script)], cwd=ROOT, capture_output=True, text=True)
         if r.returncode:
             print(r.stdout, r.stderr)
