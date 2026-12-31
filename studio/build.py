@@ -86,6 +86,8 @@ def landing(slug, lang):
             for i, alt in enumerate(c["shot_alts"], 1)) + "</div>"
     for h, items in c["sections"]:
         body += f'<h2>{e(h)}</h2><ul>' + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul>"
+    if c.get("guides"):
+        body += f'<h2>{e(c["guides_h"])}</h2><ul>' + "".join(f'<li><a href="{u}">{e(x)}</a></li>' for u, x in c["guides"]) + "</ul>"
     if c.get("note"):
         body += f'<div class="card"><p style="margin:0">{e(c["note"])}</p></div>'
     body += (f'<div class="links"><a href="{a["privacy"]}">{e(t(L, "privacy"))}</a>'
@@ -106,7 +108,7 @@ def main():
     for rel in out:
         print("wrote", rel)
     # per-app generators
-    for script in ("blinkwords/build.py", "blinkwords/build_guides.py", "pdr/build.py", "motorproof/build.py", "chinchon/build.py"):
+    for script in ("blinkwords/build.py", "blinkwords/build_guides.py", "pdr/build.py", "pdr/build_guides.py", "motorproof/build.py", "chinchon/build.py"):
         r = subprocess.run([sys.executable, os.path.join(ROOT, script)], cwd=ROOT, capture_output=True, text=True)
         if r.returncode:
             print(r.stdout, r.stderr)

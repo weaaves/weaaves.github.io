@@ -33,6 +33,12 @@ def build(_written=None):
         status = "" if a["status"] == "live" else " (coming soon to the App Store)"
         store = f" App Store: {appstore_url(a)}" if a["status"] == "live" else ""
         lines.append(f"- [{a['name']['en']}]({BASE}{app_url(a, 'en')}): {a['tag']['en']}{status}.{store}")
+    lines += ["", "## Тести ПДР in detail", "",
+      "Unofficial iPhone app (iOS 17+) in Ukrainian for the Ukrainian driving theory exam: licence categories A1, A, B1, B, C1, C, D1, D. 2,235 questions from the open base of the MIA service center (order No. 225 of 29 Oct 2025), explanations, practice exam (20 questions, 20 minutes, up to 2 mistakes), tickets, full traffic rules, 184 road signs, interactive traffic controller. Lock Screen and Home Screen widgets can be answered without opening the app.",
+      "Free: 8 topics, 5 tickets, one practice exam a day, rules, signs and widgets. One-time purchase unlocks everything for all categories. No ads, no account, no data collected, works offline.", "",
+      f"- [Теоретичний іспит з ПДР у 2027 році]({BASE}/pdr/teoretychnyi-ispyt-2027/)",
+      f"- [Сигнали регулювальника]({BASE}/pdr/syhnaly-rehuliuvalnyka/)",
+      f"- [Як вчити ПДР на екрані блокування iPhone]({BASE}/pdr/vchyty-pdr-na-ekrani-blokuvannia/)"]
     lines.append("")
     bw = open(os.path.join(ROOT, "blinkwords", "llms.txt"), encoding="utf-8").read().strip()
     bw = re.sub(r"^# Blink Words", "## Blink Words in detail", bw, flags=re.M)
