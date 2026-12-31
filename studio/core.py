@@ -37,7 +37,7 @@ APPS = [
      "name": {"en": "Car Match 3: Lumi Garage", "uk": "Машини 3 в ряд: Lumi Garage"},
      "tag": {"en": "Racing puzzle & car tuning", "uk": "Перегони, тюнінг і пазл"},
      "langs": ["en", "uk"], "privacy": "/lumi-site/lumi-garage/privacy/", "support": "/lumi-site/lumi-garage/support/"},
-    {"slug": "chinchon", "kind": "game", "status": "soon", "appstore": None, "accent": "#1e7a4c", "accent_dark": "#6fd39b",
+    {"slug": "chinchon", "kind": "game", "status": "live", "appstore": "6852856260", "accent": "#1e7a4c", "accent_dark": "#6fd39b",
      "name": {"en": "Chinchón", "uk": "Chinchón", "es": "Chinchón"},
      "tag": {"en": "The Spanish card game", "uk": "Карткова гра з іспанською колодою", "es": "El juego de cartas con baraja española"},
      "langs": ["es", "en"], "privacy": "/chinchon/privacy/", "support": "/chinchon/support/"},

@@ -10,7 +10,7 @@
 - [Lumi: Lantern Quest](https://lisetskyi.com/lumi/): A platformer about light. App Store: https://apps.apple.com/app/id6835460816
 - [Lumi Light: Laser Puzzle](https://lisetskyi.com/lumi-light/): Bend beams, light crystals. App Store: https://apps.apple.com/app/id6836274251
 - [Car Match 3: Lumi Garage](https://lisetskyi.com/lumi-garage/): Racing puzzle & car tuning. App Store: https://apps.apple.com/app/id6838491198
-- [Chinchón](https://lisetskyi.com/chinchon/en/): The Spanish card game (coming soon to the App Store).
+- [Chinchón](https://lisetskyi.com/chinchon/en/): The Spanish card game. App Store: https://apps.apple.com/app/id6852856260
 
 ## Blink Words in detail
 
