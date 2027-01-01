@@ -402,6 +402,10 @@ GUIDES = {
         ("goethe-zertifikat-vocabulary", "Goethe-Zertifikat A1–B1 vocabulary on your iPhone Lock Screen"),
         ("vocabulary-widget-apps", "Vocabulary widget apps for iPhone: how to choose"),
         ("anki-alternative-lock-screen", "An Anki alternative for the iPhone Lock Screen")],
+ "es": [("es/vocabulario-pantalla-de-bloqueo", "Cómo aprender vocabulario en la pantalla de bloqueo del iPhone")],
+ "fr": [("fr/vocabulaire-ecran-verrouille", "Apprendre du vocabulaire sur l’écran verrouillé de l’iPhone")],
+ "it": [("it/vocaboli-schermata-di-blocco", "Imparare vocaboli dalla schermata di blocco dell’iPhone")],
+ "pt": [("pt/vocabulario-tela-de-bloqueio", "Como aprender vocabulário na tela de bloqueio do iPhone")],
  "de": [("de/vokabeln-sperrbildschirm", "Vokabeln auf dem iPhone-Sperrbildschirm lernen"),
         ("ielts-toefl-vocabulary", "IELTS and TOEFL vocabulary (English)"),
         ("anki-alternative-lock-screen", "An Anki alternative for the iPhone Lock Screen (English)"),
@@ -416,8 +420,8 @@ GUIDES = {
         ("uk/vidzhety-dlia-vyvchennia-sliv", "Віджети для вивчення слів на iPhone: як обрати"),
         ("uk/slova-na-robochomu-stoli-mac", "Як вчити слова на робочому столі й у рядку меню Mac")],
 }
-GUIDES_T = {"en": "Guides", "uk": "Інструкції", "de": "Anleitungen", "es": "Guías (en inglés)",
-            "fr": "Guides (en anglais)", "pl": "Poradniki", "it": "Guide (in inglese)", "pt": "Guias (em inglês)"}
+GUIDES_T = {"en": "Guides", "uk": "Інструкції", "de": "Anleitungen", "es": "Guías",
+            "fr": "Guides", "pl": "Poradniki", "it": "Guide", "pt": "Guias"}
 
 def home(code):
     title, text = H[code]
@@ -430,6 +434,8 @@ def home(code):
     b += f'<h2>{e(qt)}</h2>' + "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in faq)
     gl = GUIDES.get(code, GUIDES["en"])
     b += f'<h2>{e(GUIDES_T.get(code, "Guides"))}</h2><ul>' + "".join(f'<li><a href="{s}/">{e(t)}</a></li>' for s, t in gl) + "</ul>"
+    import build_wordlists
+    b += f'<h2>{e(build_wordlists.U[code]["lists"])}</h2><ul>' + "".join(f'<li><a href="/blinkwords/{p["slug"]}/">{e(p["title"])}</a></li>' for p in build_wordlists.P if p["ui"] == code) + "</ul>"
     n = NAV[code]
     b += f'<p><a href="privacy/">{n[1]}</a> · <a href="support/">{n[2]}</a></p>'
     return title, b

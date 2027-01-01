@@ -8,7 +8,7 @@ VERIFY = '<meta name="msvalidate.01" content="0533B8584046E1943962180743E3EFC0">
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EMAIL = "lumisupport52@gmail.com"
 OWNER = "Artur Lisetskyi"
-YEAR = "2026"
+YEAR = "2027"
 # Blink Words for Mac: set True once the Mac version is live in the App Store
 MAC_LIVE = True
 e = html.escape
@@ -200,11 +200,20 @@ def footer(lang):
             continue
         href = app_url(a, L)
         items.append(f'<li><a href="{href}">{e(a["name"].get(L, a["name"]["en"]))}</a></li>')
+    if L == "uk":   # free tools, linked from every Ukrainian page
+        extra = [("/pdr/testy/", "Тести ПДР онлайн"), ("/pdr/dorozhni-znaky/", "Дорожні знаки"), ("/blinkwords/uk/anhliiski-slova-a1/", "Англійські слова A1"), ("/blinkwords/uk/anhliiski-slova-a2/", "Англійські слова A2")]
+        tools = '<div><div class="h">Безкоштовно онлайн</div><ul>' + "".join(f'<li><a href="{h}">{x}</a></li>' for h, x in extra) + "</ul></div>"
+    else:
+        tools = ""
     return (f'<footer class="foot"><div class="wrap"><div class="cols">'
             f'<div><div class="h">{OWNER}</div><p class="small" style="max-width:300px;margin-top:6px">{e(t(L, "made"))}</p>'
             f'<p class="small">{e(t(L, "contact"))}: <a href="mailto:{EMAIL}">{EMAIL}</a></p></div>'
-            f'<div><div class="h">{e(t(L, "all_apps"))}</div><ul>{"".join(items)}</ul></div>'
+            f'<div><div class="h">{e(t(L, "all_apps"))}</div><ul>{"".join(items)}</ul></div>{tools}'
             f'</div><p class="small" style="margin-top:20px">© {YEAR} {OWNER}</p></div></footer>')
+
+def banner(app):
+    """Safari on iPhone shows a native "Open / Get" bar for the app on its pages."""
+    return f'<meta name="apple-itunes-app" content="app-id={app["appstore"]}">' if app and app["status"] == "live" else ""
 
 def head(title, desc, lang, canonical, alternates=None, ld=None, app=None, extra_css="", og_image=None):
     alt = ""
@@ -219,7 +228,7 @@ def head(title, desc, lang, canonical, alternates=None, ld=None, app=None, extra
 <html lang="{lang}"><head><meta charset="utf-8">{VERIFY if canonical == "/" else ""}<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{BASE}{canonical}">{alt}
-<link rel="icon" href="{img}"><meta name="theme-color" content="#0d0b1f">
+<link rel="icon" href="{img}"><meta name="theme-color" content="#0d0b1f">{banner(app)}
 <link rel="preload" href="/assets/fonts/onest-{"cyrillic" if lang in ("uk",) else "latin"}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{BASE}{canonical}"><meta property="og:image" content="{BASE}{img}">{ldj}

@@ -34,6 +34,10 @@ LBL = {
             dates={"2026-12-13": "13 грудня 2026", "2026-12-21": "21 грудня 2026", "2026-12-23": "23 грудня 2026", "2026-12-30": "30 грудня 2026"}),
  "de": dict(q="Fragen", more="Weitere Anleitungen", upd="Aktualisiert", support="Support",
             dates={"2026-12-21": "21. Dezember 2026"}),
+ "es": dict(q="Preguntas", more="Más guías", upd="Actualizado", support="Soporte", dates={"2027-01-01": "1 de enero de 2027"}),
+ "fr": dict(q="Questions", more="Autres guides", upd="Mis à jour", support="Assistance", dates={"2027-01-01": "1er janvier 2027"}),
+ "it": dict(q="Domande", more="Altre guide", upd="Aggiornato", support="Assistenza", dates={"2027-01-01": "1º gennaio 2027"}),
+ "pt": dict(q="Perguntas", more="Mais guias", upd="Atualizado", support="Suporte", dates={"2027-01-01": "1º de janeiro de 2027"}),
  "pl": dict(q="Pytania", more="Więcej poradników", upd="Zaktualizowano", support="Pomoc",
             dates={"2026-12-21": "21 grudnia 2026"}),
 }
@@ -353,6 +357,12 @@ G.append(dict(
 APP = core.BY_SLUG["blinkwords"]
 import exam_pages
 exam_pages.add(G)
+import lock_guides
+lock_guides.add(G)
+
+import build_wordlists
+WL, WL_T = {}, {k: v["lists"] for k, v in build_wordlists.U.items()}
+for _p in build_wordlists.P: WL.setdefault(_p["ui"], []).append(_p)
 
 def render(g):
     lang, slug = g["lang"], g["slug"]
@@ -374,6 +384,7 @@ def render(g):
             body += "<table><tr>" + "".join(f"<th>{e(h)}</th>" for h in b[1]) + "</tr>" + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows) + "</table>"
         elif k == "words":
             body += "<table><tr>" + "".join(f"<th>{e(h)}</th>" for h in b[1]) + "</tr>" + "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in b[2]) + "</table>"
+    if lang in WL: body += f"<h2>{WL_T[lang]}</h2><ul>" + "".join(f'<li><a href="/blinkwords/{p["slug"]}/">{e(p["title"])}</a></li>' for p in WL[lang]) + "</ul>"
     body += f"<h2>{L['q']}</h2>" + "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in g["faq"])
     more = [x for x in G if x["lang"] == lang and x["slug"] != slug]
     if more:
@@ -447,6 +458,10 @@ LLMS = f"""# Blink Words
 - [Слова для НМТ з англійської (українською)]({BASE}uk/slova-dlia-nmt-z-angliiskoi/)
 - [Слова для IELTS і TOEFL (українською)]({BASE}uk/slova-dlia-ielts/)
 - [Німецькі слова для Goethe-Zertifikat A1–B1 (українською)]({BASE}uk/slova-dlia-goethe-zertifikat/)
+{"".join(f"- [{p['title']}]({BASE}{p['slug']}/){chr(10)}" for p in build_wordlists.P)}- [Cómo aprender vocabulario en la pantalla de bloqueo del iPhone (español)]({BASE}es/vocabulario-pantalla-de-bloqueo/)
+- [Apprendre du vocabulaire sur l’écran verrouillé de l’iPhone (français)]({BASE}fr/vocabulaire-ecran-verrouille/)
+- [Imparare vocaboli dalla schermata di blocco dell’iPhone (italiano)]({BASE}it/vocaboli-schermata-di-blocco/)
+- [Como aprender vocabulário na tela de bloqueio do iPhone (português)]({BASE}pt/vocabulario-tela-de-bloqueio/)
 - [Privacy policy]({BASE}privacy/)
 - [Support]({BASE}support/)
 """
